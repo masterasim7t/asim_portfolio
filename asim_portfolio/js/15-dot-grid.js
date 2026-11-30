@@ -210,7 +210,7 @@ const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     if (e.pointerType !== "touch") pointer.seen = true;
-    if (!reducedMotion) waves.push({ x: e.clientX, y: e.clientY, t0: performance.now() });
+// if (!reducedMotion) waves.push({ x: e.clientX, y: e.clientY, t0: performance.now() });
     wake();
   }, { passive: true });
 
