@@ -106,3 +106,11 @@
 #home .scroll-cue {
   color: #b8b8b8;
 }
+/* Make the dark hero full-width (no side borders) */
+#home.hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: max(clamp(16px, 4vw, 40px), calc((100% - 1320px) / 2));
+  padding-right: max(clamp(16px, 4vw, 40px), calc((100% - 1320px) / 2));
+}
