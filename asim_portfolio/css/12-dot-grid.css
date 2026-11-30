@@ -1,40 +1,27 @@
-/* ===== DotGrid Background ===== */
-
-.dot-grid-background {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+/* DotGrid — landing page only */
+#home {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
 }
 
-#dotGridCanvas {
+#home .hero-dot-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#home #dotGridCanvas {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* Keep website content above the background */
-body > *:not(.dot-grid-background) {
+/* Keep hero content above both background effects */
+#home > *:not(.hero-slats):not(.hero-dot-grid) {
   position: relative;
-  z-index: 1;
-}
-
-/* Let the DotGrid show through section backgrounds */
-main > .section,
-main > .contact-section {
-  background-color: transparent;
-}
-
-body {
-  background: var(--bg);
-}
-
-/* Keep cards readable */
-.role-card,
-.skill-group,
-.project-card,
-.cert-card,
-.education-bar {
-  position: relative;
+  z-index: 2;
 }
