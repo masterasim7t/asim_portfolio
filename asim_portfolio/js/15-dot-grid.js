@@ -1,4 +1,4 @@
-/* Springy "jelly" dot grid — cursor flicks/drags the dots, click or tap sends a shockwave */
+/* Springy "jelly" dot grid — cursor flicks/drags the dots, click or tap pops nearby dots */
 (() => {
   const canvas = document.getElementById("dotGridCanvas");
   if (!canvas) return;
@@ -9,17 +9,15 @@
   const CFG = {
     spacing: 30,          // distance between dots (px)
     baseRadius: 1.5,      // resting dot size
-    glowRadius: 110,      // how far the cursor reaches
+    glowRadius: 110,      // how far the cursor reaches while moving
     flick: 0.14,          // how strongly cursor movement drags dots
-    spring: 0.06,        // pull back to home (higher = snappier)
-    damping: 0.88,         // lower = more jelly wobble
+    spring: 0.06,         // pull back to home (higher = snappier)
+    damping: 0.88,        // lower = more jelly wobble
     stretch: 1.5,         // pill length while moving
-   waveSpeed: 0.4,       // shockwave speed (px per ms)
-waveWidth: 45,        // shockwave ring thickness (px)
-wavePower: 0.6,       // shockwave strength
-waveLife: 300,        // shockwave duration (ms)
+    tapRadius: 200,       // tap/click radius (px)
+    tapPower: 4,          // how hard dots jump on tap
     dark:  { rest: [205, 205, 225], active: [255, 255, 255], restAlpha: 0.3 },
-light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
+    light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
   };
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -27,7 +25,6 @@ light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
   let width = 0, height = 0, dpr = 1;
   let ox, oy, px, py, vx, vy, count = 0;
   let rafId = 0, running = false, lastTime = 0, lastActivity = 0;
-  const waves = [];
   const pointer = { x: -9999, y: -9999, dx: 0, dy: 0, seen: false };
 
   function build() {
@@ -69,11 +66,6 @@ light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
     if (sp > 70) { pvx *= 70 / sp; pvy *= 70 / sp; }
     const flicking = pointer.seen && sp > 0.05;
 
-    const now = performance.now();
-    for (let w = waves.length - 1; w >= 0; w--) {
-      if (now - waves[w].t0 > CFG.waveLife) waves.splice(w, 1);
-    }
-
     const k = CFG.spring, damp = Math.pow(CFG.damping, dt);
     let energy = 0;
 
@@ -89,22 +81,6 @@ light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
           const w = f * f;
           ax += pvx * w * CFG.flick;
           ay += pvy * w * CFG.flick;
-        }
-      }
-
-      for (let w = 0; w < waves.length; w++) {
-        const wv = waves[w];
-        const age = now - wv.t0;
-        const radius = age * CFG.waveSpeed;
-        const dx = ox[i] - wv.x, dy = oy[i] - wv.y;
-        const d = Math.sqrt(dx * dx + dy * dy) || 0.001;
-        const off = Math.abs(d - radius);
-        if (off < CFG.waveWidth) {
-          const t = 1 - off / CFG.waveWidth;
-          const fade = 1 - age / CFG.waveLife;
-          const push = t * t * fade * CFG.wavePower;
-          ax += (dx / d) * push;
-          ay += (dy / d) * push;
         }
       }
 
@@ -151,7 +127,8 @@ light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
       const len = Math.min(speed * CFG.stretch, 9);
       const r = base + e * 1.2;
       const hx = Math.cos(ang) * len * 0.5, hy = Math.sin(ang) * len * 0.5;
-const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
+      const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
+
       // soft glow
       ctx.strokeStyle = `rgba(${ar},${ag},${ab},${(a * 0.22).toFixed(3)})`;
       ctx.lineWidth = r * 2 + 5 * e;
@@ -180,7 +157,7 @@ const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
     const energy = step(dt);
     draw();
 
-    const idle = time - lastActivity > 400 && waves.length === 0 && energy < count * 0.02;
+    const idle = time - lastActivity > 400 && energy < count * 0.02;
     if (idle) { running = false; return; }
     rafId = requestAnimationFrame(frame);
   }
@@ -195,13 +172,24 @@ const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
   }
 
   /* ---------- input: hover + touch drag + click/tap ---------- */
-    window.addEventListener("pointerdown", e => {
+  window.addEventListener("pointermove", e => {
+    if (pointer.seen) {
+      pointer.dx += e.clientX - pointer.x;
+      pointer.dy += e.clientY - pointer.y;
+    }
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.seen = true;
+    wake();
+  }, { passive: true });
+
+  window.addEventListener("pointerdown", e => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     if (e.pointerType !== "touch") pointer.seen = true;
 
     if (!reducedMotion) {
-      const R = 200, power = 4;      // R = tap radius (px), power = how hard the dots jump
+      const R = CFG.tapRadius, power = CFG.tapPower;
       for (let i = 0; i < count; i++) {
         const dx = ox[i] - e.clientX, dy = oy[i] - e.clientY;
         const d = Math.hypot(dx, dy);
@@ -215,28 +203,6 @@ const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
     }
     wake();
   }, { passive: true });
-  window.addEventListener("pointerdown", e => {
-  pointer.x = e.clientX;
-  pointer.y = e.clientY;
-  if (e.pointerType !== "touch") pointer.seen = true;
-
-  if (!reducedMotion) {
-    const R = 160, power = 2.5;      // R = tap radius (px), power = kitna zor se dots uchhlen
-    for (let i = 0; i < count; i++) {
-      const dx = ox[i] - e.clientX, dy = oy[i] - e.clientY;
-      const d = Math.hypot(dx, dy);
-      if (d < R) {
-        const f = 1 - d / R;
-        const k = (f * f * power) / (d || 1);
-        const R = 200, power = 4;
-        const k = (f * power) / (d || 1);
-        vx[i] += dx * k;
-        vy[i] += dy * k;
-      }
-    }
-  }
-  wake();
-}, { passive: true });
 
   window.addEventListener("pointerup", e => {
     if (e.pointerType === "touch") pointer.seen = false;
