@@ -19,7 +19,7 @@ waveWidth: 60,        // shockwave ring thickness (px)
 waveLife: 500,        // shockwave duration (ms)
     waveLife: 1500,       // shockwave duration (ms)
     dark:  { rest: [205, 205, 225], active: [255, 255, 255], restAlpha: 0.3 },
-    light: { rest: [168, 85, 247],  active: [124, 58, 237],  restAlpha: 0.32 }
+light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
   };
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -149,10 +149,9 @@ waveLife: 500,        // shockwave duration (ms)
         ? Math.atan2(vy[i], vx[i])
         : Math.atan2(py[i] - oy[i], px[i] - ox[i]);
       const len = Math.min(speed * CFG.stretch, 9);
-      const r = base + e * 2.2;
+      const r = base + e * 1.2;
       const hx = Math.cos(ang) * len * 0.5, hy = Math.sin(ang) * len * 0.5;
-      const a = pal.restAlpha + e * (0.85 - pal.restAlpha);
-
+const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
       // soft glow
       ctx.strokeStyle = `rgba(${ar},${ag},${ab},${(a * 0.22).toFixed(3)})`;
       ctx.lineWidth = r * 2 + 5 * e;
