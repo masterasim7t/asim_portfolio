@@ -218,6 +218,8 @@ const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
       if (d < R) {
         const f = 1 - d / R;
         const k = (f * f * power) / (d || 1);
+        const R = 200, power = 4;
+        const k = (f * power) / (d || 1);
         vx[i] += dx * k;
         vy[i] += dy * k;
       }
