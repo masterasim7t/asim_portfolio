@@ -14,6 +14,7 @@
   let cellHeight = 0;
   let animationFrame;
   let lastTime = 0;
+  const pointer = { x: -9999, y: -9999, sx: -9999, sy: -9999, active: 0, fade: 0 };
 
   const gapX = 5;
   const gapY = 5;
@@ -59,7 +60,9 @@
     ctx.fillRect(0, 0, width, height);
 
     const t = time * speed;
-
+pointer.sx += (pointer.x - pointer.sx) * 0.12;
+pointer.sy += (pointer.y - pointer.sy) * 0.12;
+pointer.fade += (pointer.active - pointer.fade) * 0.08;
     // Multiple moving light waves
     const waves = [
       {
@@ -91,7 +94,11 @@
           );
 
           brightness += glow * wave.strength * 0.48;
-        }
+      
+        const pdx = x - pointer.sx;
+const pdy = (y - pointer.sy) * 0.8;
+brightness += Math.exp(-(pdx * pdx + pdy * pdy) / 18000) * 0.6 * pointer.fade;
+           }
 
         // Subtle natural variation in the grid
         const variation =
@@ -124,7 +131,22 @@
 
     animationFrame = requestAnimationFrame(animate);
   }
+const hero = canvas.parentElement;
 
+hero.addEventListener("pointermove", (e) => {
+  const r = canvas.getBoundingClientRect();
+  pointer.x = e.clientX - r.left;
+  pointer.y = e.clientY - r.top;
+  if (pointer.sx < -9000) {
+    pointer.sx = pointer.x;
+    pointer.sy = pointer.y;
+  }
+  pointer.active = 1;
+});
+
+hero.addEventListener("pointerleave", () => {
+  pointer.active = 0;
+});
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas.parentElement);
 
