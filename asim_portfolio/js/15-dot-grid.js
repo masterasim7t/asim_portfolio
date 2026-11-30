@@ -226,23 +226,24 @@ const a = pal.restAlpha + e * (0.6 - pal.restAlpha);
   wake();
 }, { passive: true });
 
-  window.addEventListener("pointerdown", e => {
+    window.addEventListener("pointerdown", e => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
     if (e.pointerType !== "touch") pointer.seen = true;
-// if (!reducedMotion) {
-  const R = 110, power = 2.5;           // R = tap radius (px), power = how hard dots jump
-  for (let i = 0; i < count; i++) {
-    const dx = ox[i] - e.clientX, dy = oy[i] - e.clientY;
-    const d = Math.hypot(dx, dy);
-    if (d < R) {
-      const f = 1 - d / R;
-      const k = (f * f * power) / (d || 1);
-      vx[i] += dx * k;
-      vy[i] += dy * k;
+
+    if (!reducedMotion) {
+      const R = 110, power = 2.5;   // R = tap radius (px), power = kitna zor se dots uchhlen
+      for (let i = 0; i < count; i++) {
+        const dx = ox[i] - e.clientX, dy = oy[i] - e.clientY;
+        const d = Math.hypot(dx, dy);
+        if (d < R) {
+          const f = 1 - d / R;
+          const k = (f * f * power) / (d || 1);
+          vx[i] += dx * k;
+          vy[i] += dy * k;
+        }
+      }
     }
-  }
-}
     wake();
   }, { passive: true });
 
