@@ -236,3 +236,16 @@
     padding: 11px 13px;
   }
 }
+@media (min-width: 1001px) {
+  .pixel-transition-frame {
+    width: min(370px, 90%);
+    transform: translateX(-24px);
+  }
+}
+
+@media (max-width: 639px) {
+  .pixel-transition-frame {
+    width: min(300px, 78vw);
+    transform: translateX(-12px);
+  }
+}
