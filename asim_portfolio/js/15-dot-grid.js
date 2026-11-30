@@ -14,7 +14,7 @@
     spring: 0.06,         // pull back to home (higher = snappier)
     damping: 0.88,        // lower = more jelly wobble
     stretch: 1.5,         // pill length while moving
-    waveRadius: 220,      // MAX radius the tap wave reaches (px)  <-- change this
+    waveRadius: 250,      // MAX radius the tap wave reaches (px)  <-- change this
     waveSpeed: 0.6,       // how fast the ring expands (px per ms)
     waveWidth: 80,        // ring thickness (px)
     wavePower: 1.4,       // wave strength
