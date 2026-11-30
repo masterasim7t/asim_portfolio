@@ -1,4 +1,4 @@
-# Alex Rivera — Dummy Portfolio
+# Syed Asim — Dummy Portfolio
 
 A placeholder single-page portfolio built with plain HTML, CSS and JavaScript. All names, companies, dates, emails and projects are fictional sample content; replace them with your own.
 
