@@ -161,3 +161,16 @@ hero.addEventListener("pointerleave", () => {
     resizeObserver.disconnect();
   });
 })();
+(() => {
+  const hero = document.getElementById("home");
+  if (!hero) return;
+
+  const update = () => {
+    const bottom = hero.getBoundingClientRect().bottom;
+    document.body.classList.toggle("on-hero", bottom > 70);
+  };
+
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+})();
