@@ -9,10 +9,10 @@
   const CFG = {
     spacing: 30,          // distance between dots (px)
     baseRadius: 1.7,      // resting dot size
-    glowRadius: 170,      // how far the cursor reaches
+    glowRadius: 110,      // how far the cursor reaches
     flick: 0.14,          // how strongly cursor movement drags dots
-    spring: 0.035,        // pull back to home (higher = snappier)
-    damping: 0.9,         // lower = more jelly wobble
+    spring: 0.06,        // pull back to home (higher = snappier)
+    damping: 0.88,         // lower = more jelly wobble
     stretch: 1.5,         // pill length while moving
     waveSpeed: 0.85,      // shockwave speed (px per ms)
     waveWidth: 110,       // shockwave ring thickness (px)
