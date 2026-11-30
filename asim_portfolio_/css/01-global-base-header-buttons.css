@@ -61,4 +61,91 @@ ul{margin:.6rem 0 0;padding-left:1.1rem}
 .button-light{background:var(--accent);color:#fff}
 .button-jelly:hover,.button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 24px rgba(128,0,0,.25)}
 .text-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent);background:none;border:0;padding:0;font-family:inherit;font-size:.95rem;cursor:pointer}
+/* ===== Black & White Animated Background ===== */
 
+.micro-slats-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: transparent;
+}
+
+.slats-layer {
+  position: absolute;
+  inset: -30%;
+  display: grid;
+  grid-template-columns: repeat(35, 1fr);
+  gap: 5px;
+  transform: rotate(-12deg) scale(1.2);
+}
+
+.slats-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #000 0px,
+    #000 9px,
+    transparent 9px,
+    transparent 14px,
+    #fff 14px,
+    #fff 17px,
+    transparent 17px,
+    transparent 23px
+  );
+  opacity: 0.10;
+}
+
+.slats-back {
+  animation: slatsWave 18s ease-in-out infinite alternate;
+}
+
+.slats-front {
+  transform: rotate(-12deg) scale(1.2) translateX(35px);
+  animation: slatsWaveReverse 13s ease-in-out infinite alternate;
+}
+
+.slats-front::before {
+  opacity: 0.07;
+  background-size: 100% 100%;
+}
+
+@keyframes slatsWave {
+  0% {
+    transform: rotate(-12deg) scale(1.2) translate3d(-30px, -20px, 0);
+  }
+  50% {
+    transform: rotate(-8deg) scale(1.25) translate3d(20px, 15px, 0);
+  }
+  100% {
+    transform: rotate(-15deg) scale(1.2) translate3d(40px, -10px, 0);
+  }
+}
+
+@keyframes slatsWaveReverse {
+  0% {
+    transform: rotate(-12deg) scale(1.2) translate3d(35px, 20px, 0);
+  }
+  100% {
+    transform: rotate(-7deg) scale(1.3) translate3d(-25px, -15px, 0);
+  }
+}
+
+/* Keep website content above the background */
+.site-header,
+main,
+.footer,
+.progress {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark mode: retain black and white animation */
+body.dark .micro-slats-bg {
+  background: transparent;
+}
