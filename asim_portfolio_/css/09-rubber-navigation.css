@@ -106,3 +106,15 @@
 body:has(#menuToggle[aria-expanded="false"]) .mobile-nav {
   display: none !important;
 }
+/* Header over the dark hero: light text even in light theme */
+body.on-hero .site-header {
+  --ink: #f2f2f2;
+  --muted: #a8a8a8;
+  --line: #2a2a2a;
+  --card: #0b0b0b;
+  --bg: #000000;
+}
+body.on-hero .site-header .gooey-nav {
+  --gn-ink: #f4f4f5 !important;
+  --gn-muted: rgba(244, 244, 245, 0.62) !important;
+}
