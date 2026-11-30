@@ -8,8 +8,8 @@
   /* ---------- settings (tweak these) ---------- */
   const CFG = {
     spacing: 30,          // distance between dots (px)
-    baseRadius: 1.0,      // resting dot size
-    glowRadius: 50,      // how far the cursor reaches
+    baseRadius: 1.5,      // resting dot size
+    glowRadius: 110,      // how far the cursor reaches
     flick: 0.14,          // how strongly cursor movement drags dots
     spring: 0.06,        // pull back to home (higher = snappier)
     damping: 0.88,         // lower = more jelly wobble
