@@ -19,8 +19,6 @@
 .education-replay:hover{border-color:var(--accent);background:var(--accent-soft)}
 
 /* contact + footer */
-.contact-section{
-  background:var(--bg);
   color:var(--ink);
   padding:clamp(44px,6vw,72px) 0;
   position:relative;
