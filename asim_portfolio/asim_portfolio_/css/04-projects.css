@@ -1,0 +1,75 @@
+/* Projects carousel — bending, draggable row (plain CSS, no React / WebGL) */
+.fc {
+  --fc-gap: 12px;
+  --fc-aspect: 4 / 3;
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.fc[data-dragging] { cursor: grabbing; }
+.fc:focus-visible { box-shadow: inset 0 0 0 2px rgba(128, 128, 140, 0.55); }
+
+.fc__track { position: absolute; inset: 0; }
+
+.fc__card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  height: 50%;
+  aspect-ratio: var(--fc-aspect);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #8884;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+}
+.fc.is-ready .fc__card { opacity: 1; }
+
+.fc__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.fc__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  text-align: center;
+  pointer-events: none;
+}
+.fc__title { font-size: 15px; font-weight: 500; line-height: 1.35; animation: fc-title 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.fc__sub { display: block; font-weight: 400; opacity: 0.6; }
+.fc__count { font-size: 12px; font-variant-numeric: tabular-nums; opacity: 0.5; }
+
+@keyframes fc-title {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 700px) {
+  .fc { height: 420px; }
+  .fc__card { height: 56%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc__card { transition: none; }
+  .fc__title { animation: none; }
+}
