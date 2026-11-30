@@ -1,4 +1,4 @@
-/* Springy "jelly" dot grid — cursor flicks/drags the dots, click or tap pops nearby dots */
+/* Springy "jelly" dot grid — cursor flicks/drags the dots, click or tap sends a ring wave (limited radius) */
 (() => {
   const canvas = document.getElementById("dotGridCanvas");
   if (!canvas) return;
@@ -14,8 +14,10 @@
     spring: 0.06,         // pull back to home (higher = snappier)
     damping: 0.88,        // lower = more jelly wobble
     stretch: 1.5,         // pill length while moving
-    tapRadius: 200,       // tap/click radius (px)
-    tapPower: 4,          // how hard dots jump on tap
+    waveRadius: 220,      // MAX radius the tap wave reaches (px)  <-- change this
+    waveSpeed: 0.6,       // how fast the ring expands (px per ms)
+    waveWidth: 80,        // ring thickness (px)
+    wavePower: 1.4,       // wave strength
     dark:  { rest: [205, 205, 225], active: [255, 255, 255], restAlpha: 0.3 },
     light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
   };
@@ -25,6 +27,7 @@
   let width = 0, height = 0, dpr = 1;
   let ox, oy, px, py, vx, vy, count = 0;
   let rafId = 0, running = false, lastTime = 0, lastActivity = 0;
+  const waves = [];
   const pointer = { x: -9999, y: -9999, dx: 0, dy: 0, seen: false };
 
   function build() {
@@ -66,6 +69,12 @@
     if (sp > 70) { pvx *= 70 / sp; pvy *= 70 / sp; }
     const flicking = pointer.seen && sp > 0.05;
 
+    const now = performance.now();
+    const waveLife = CFG.waveRadius / CFG.waveSpeed;   // wave dies exactly at max radius
+    for (let w = waves.length - 1; w >= 0; w--) {
+      if (now - waves[w].t0 > waveLife) waves.splice(w, 1);
+    }
+
     const k = CFG.spring, damp = Math.pow(CFG.damping, dt);
     let energy = 0;
 
@@ -81,6 +90,22 @@
           const w = f * f;
           ax += pvx * w * CFG.flick;
           ay += pvy * w * CFG.flick;
+        }
+      }
+
+      for (let w = 0; w < waves.length; w++) {
+        const wv = waves[w];
+        const age = now - wv.t0;
+        const radius = age * CFG.waveSpeed;
+        const dx = ox[i] - wv.x, dy = oy[i] - wv.y;
+        const d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+        const off = Math.abs(d - radius);
+        if (off < CFG.waveWidth) {
+          const t = 1 - off / CFG.waveWidth;
+          const fade = 1 - age / waveLife;
+          const push = t * t * fade * CFG.wavePower;
+          ax += (dx / d) * push;
+          ay += (dy / d) * push;
         }
       }
 
@@ -157,7 +182,7 @@
     const energy = step(dt);
     draw();
 
-    const idle = time - lastActivity > 400 && energy < count * 0.02;
+    const idle = time - lastActivity > 400 && waves.length === 0 && energy < count * 0.02;
     if (idle) { running = false; return; }
     rafId = requestAnimationFrame(frame);
   }
@@ -188,19 +213,7 @@
     pointer.y = e.clientY;
     if (e.pointerType !== "touch") pointer.seen = true;
 
-    if (!reducedMotion) {
-      const R = CFG.tapRadius, power = CFG.tapPower;
-      for (let i = 0; i < count; i++) {
-        const dx = ox[i] - e.clientX, dy = oy[i] - e.clientY;
-        const d = Math.hypot(dx, dy);
-        if (d < R) {
-          const f = 1 - d / R;
-          const k = (f * power) / (d || 1);
-          vx[i] += dx * k;
-          vy[i] += dy * k;
-        }
-      }
-    }
+    if (!reducedMotion) waves.push({ x: e.clientX, y: e.clientY, t0: performance.now() });
     wake();
   }, { passive: true });
 
