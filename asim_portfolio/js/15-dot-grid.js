@@ -14,10 +14,10 @@
     spring: 0.06,        // pull back to home (higher = snappier)
     damping: 0.88,         // lower = more jelly wobble
     stretch: 1.5,         // pill length while moving
-   waveSpeed: 0.5,       // shockwave speed (px per ms)
-waveWidth: 60,        // shockwave ring thickness (px)
-waveLife: 500,        // shockwave duration (ms)
-    waveLife: 1500,       // shockwave duration (ms)
+   waveSpeed: 0.4,       // shockwave speed (px per ms)
+waveWidth: 45,        // shockwave ring thickness (px)
+wavePower: 0.6,       // shockwave strength
+waveLife: 300,        // shockwave duration (ms)
     dark:  { rest: [205, 205, 225], active: [255, 255, 255], restAlpha: 0.3 },
 light: { rest: [168, 85, 247],  active: [192, 132, 252], restAlpha: 0.32 }
   };
