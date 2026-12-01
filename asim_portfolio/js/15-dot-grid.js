@@ -255,4 +255,3 @@
 
   build();
 })();
-  ctx.restore();
