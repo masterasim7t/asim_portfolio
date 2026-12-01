@@ -6,10 +6,12 @@
   const textElement = wrapper.querySelector(".shuffle-text");
   if (!textElement) return;
 
-  const words = [
+    const words = [
     "Marketing Analyst",
-    "Fintech & Growth",
-    "Operations & Analytics"
+    "Performance Marketer",
+    "Workflow Specialist",
+    "Operations Analyst",
+    "RevOps Specialist"
   ];
 
   const reduceMotion = window.matchMedia(
