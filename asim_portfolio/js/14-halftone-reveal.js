@@ -33,7 +33,7 @@
       invert: false,
       roughness: 0,
       misregistration: 0,
-      revealRadius: Math.round(w * 0.36),
+      revealRadius: Math.round(w * (window.matchMedia("(pointer: coarse)").matches ? 1.6 : 0.36)),
       softness: 0.6,
       linger: 1.3,
       reverse: false,
