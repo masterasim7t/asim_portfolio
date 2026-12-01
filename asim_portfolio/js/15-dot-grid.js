@@ -122,8 +122,22 @@
   }
 
   function draw() {
-    ctx.clearRect(0, 0, width, height);
-    const pal = isDark() ? CFG.dark : CFG.light;
+  ctx.clearRect(0, 0, width, height);
+
+  // Exclude the Contact section from the old DotGrid drawing
+  const contact = document.getElementById("contact");
+  ctx.save();
+
+  if (contact) {
+    const rect = contact.getBoundingClientRect();
+
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    ctx.rect(rect.left, rect.top, rect.width, rect.height);
+    ctx.clip("evenodd");
+  }
+
+  const pal = isDark() ? CFG.dark : CFG.light;
     const [rr, rg, rb] = pal.rest, [ar, ag, ab] = pal.active;
     const base = CFG.baseRadius;
 
