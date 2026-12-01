@@ -44,37 +44,6 @@
   display: block;
   transform-origin: 0 0;
 }
-
-/* TextCursor background */
-.contact-cursor-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.contact-cursor-item {
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--accent);
-  font-family: var(--font-head);
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -2px;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  line-height: 1;
-  will-change: transform, opacity;
-  animation: contactCursorFade .8s ease-out forwards;
-}
-@keyframes contactCursorFade{
-  0%{
-    opacity:0;
-    scale:.5;
-  }
   15%{
     opacity:.85;
     scale:1.15;
