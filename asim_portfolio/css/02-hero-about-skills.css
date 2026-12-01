@@ -162,8 +162,8 @@
   justify-items: center;
   align-content: center;
   align-items: center;
-  row-gap: clamp(10px, 2svh, 22px);
-  padding-top: 84px;
+   row-gap: 0;
+  padding-top: 92px;
   padding-bottom: 64px;
   text-align: center;
 }
