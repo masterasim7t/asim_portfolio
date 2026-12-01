@@ -3,7 +3,7 @@
   const themeToggle = document.getElementById('themeToggle');
   const themeIcon = themeToggle.querySelector('.theme-icon');
   const savedTheme = localStorage.getItem('portfolio-theme');
-  if (savedTheme === 'dark') body.classList.add('dark');
+  if (savedTheme !== 'light') body.classList.add('dark');
   const updateThemeIcon = () => { themeIcon.textContent = body.classList.contains('dark') ? '☀' : '☾'; };
   updateThemeIcon();
   themeToggle.addEventListener('click', () => {
