@@ -2,7 +2,7 @@
    Usage:  import { mountAeroShards } from './aero-shards.js';
            const fx = mountAeroShards(document.getElementById('aeroShards'), { ...props });
            fx.update({ paused: true });  fx.destroy();                                   */
-import { draw, frame, init, sampler, storage, surface, target, uniforms } from 'https://esm.sh/vgpu';
+import { draw, frame, init, sampler, storage, surface, target, uniforms } from 'https://esm.sh/vgpu@0.5.0';
 import {
   SHARD_SHADER,
   LAYER_BLUR_SHADER,
