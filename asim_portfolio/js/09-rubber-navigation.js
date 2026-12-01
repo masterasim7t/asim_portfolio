@@ -14,7 +14,7 @@
 
   const THEMES = {
     dark: { '--gn-ink': '#f4f4f5', '--gn-muted': 'rgba(244, 244, 245, 0.62)' },
-    light: { '--gn-ink': '#000000', '--gn-muted': 'rgba(0, 0, 0, 0.7)' }
+    light: { '--gn-ink': '#52525b', '--gn-muted': 'rgba(82, 82, 91, 0.8)' }
   };
   const PILLS = {
     dark: { color: '#f4f4f5', hover: 'rgba(255, 255, 255, 0.08)', shadow: 0.4 },
