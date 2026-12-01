@@ -250,7 +250,8 @@
   #home .halftone-reveal-frame { order: 3; width: min(520px, 100%, calc(100svh - 300px)); }
 }
 
-/* "Hold to interact" hint: touch screens only (laptops use the mouse) */
+/* "Hold to interact" hint: sits above "Scroll to explore" on laptops */
+.hold-cue { text-align: left; }
 @media (min-width: 1001px) {
-  .hold-cue { display: none; }
+  .hold-cue { bottom: 66px; }
 }
