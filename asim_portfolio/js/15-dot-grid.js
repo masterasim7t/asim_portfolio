@@ -268,3 +268,4 @@
 
   build();
 })();
+  ctx.restore();
