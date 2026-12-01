@@ -19,7 +19,6 @@
     menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   };
   menuToggle.addEventListener('click', () => setMenu(!siteHeader.classList.contains('menu-open')));
-  siteHeader.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   // Header: light text while over the dark hero, solid bar once the hero is scrolled past.
   const header = document.querySelector('.site-header');
   const hero = document.getElementById('home');
