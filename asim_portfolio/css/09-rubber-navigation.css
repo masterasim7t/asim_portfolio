@@ -1,0 +1,150 @@
+/* Gooey navigation — styles from React Bits GooeyNav, with the frame removed (transparent). */
+.rubber-nav.gooey-nav,
+.gooey-nav {
+  --gn-pad: 6px;
+  --gn-gap: 4px;
+  --gn-font: 14px;
+  --gn-x: 16px;
+  --gn-y: 9px;
+  position: relative;
+  max-width: 100%;
+  padding: var(--gn-pad);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-size: var(--gn-font);
+  line-height: 1.2;
+}
+
+/* Zero-specificity display, so your site's own "hide desktop nav on small screens" rule still wins */
+:where(.gooey-nav) { display: inline-flex; }
+
+.gooey-nav--sm { --gn-pad: 5px; --gn-gap: 2px; --gn-font: 13px; --gn-x: 13px; --gn-y: 7px; }
+.gooey-nav--lg { --gn-pad: 7px; --gn-gap: 6px; --gn-font: 16px; --gn-x: 20px; --gn-y: 11px; }
+
+.gooey-nav__stage { position: relative; max-width: 100%; }
+
+.gooey-nav .gooey-nav__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
+
+.gooey-nav__fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  border-radius: 999px;
+  background: var(--gn-pill);
+  pointer-events: none;
+}
+
+.gooey-nav .gooey-nav__list {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;            /* never wrap onto a second row */
+  gap: var(--gn-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The white-text copy must sit exactly on top of the real list, never below it */
+.gooey-nav .gooey-nav__list--active {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin: 0 !important;
+  color: var(--gn-active-ink);
+  visibility: hidden;
+  clip-path: inset(100%);
+  pointer-events: none;
+}
+
+.gooey-nav .gooey-nav__item { display: flex; margin: 0; padding: 0; }
+
+.gooey-nav .gooey-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: var(--gn-y) var(--gn-x);
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--gn-muted);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.gooey-nav .gooey-nav__link::after { display: none; }
+
+.gooey-nav .gooey-nav__list--active .gooey-nav__link { color: inherit; }
+.gooey-nav .gooey-nav__item[data-active] .gooey-nav__link { color: var(--gn-ink); }
+.gooey-nav .gooey-nav__link:focus-visible { outline: 2px solid var(--gn-ink); outline-offset: 2px; }
+
+@media (hover: hover) {
+  .gooey-nav .gooey-nav__link:hover { color: var(--gn-ink); }
+}
+
+/* Keep the mobile menu hidden unless the hamburger button has opened it */
+body:has(#menuToggle[aria-expanded="false"]) .mobile-nav {
+  display: none !important;
+}
+/* Header over the dark hero: light text even in light theme */
+body.on-hero .site-header {
+  --ink: #f2f2f2;
+  --muted: #a8a8a8;
+  --line: #2a2a2a;
+  --card: #0b0b0b;
+  --bg: #000000;
+}
+body.on-hero .site-header .gooey-nav {
+  --gn-ink: #f4f4f5 !important;
+  --gn-muted: rgba(244, 244, 245, 0.62) !important;
+}
+/* Frame: border + translucent glass around the whole nav */
+.gooey-nav {
+  --gn-glass: rgba(255, 255, 255, 0.05);
+  --gn-line: rgba(255, 255, 255, 0.12);
+  --gn-hl: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: var(--gn-glass);
+  box-shadow:
+    inset 0 0 0 1px var(--gn-line),     /* border */
+    inset 0 1px 0 var(--gn-hl);         /* top highlight, gives the mirror feel */
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Light theme (not over the dark hero) */
+body:not(.dark):not(.on-hero) .gooey-nav {
+  --gn-glass: rgba(24, 24, 27, 0.04);
+  --gn-line: rgba(24, 24, 27, 0.12);
+  --gn-hl: rgba(255, 255, 255, 0.6);
+}
+
+/* Glass pill on the hovered item (the active item keeps the gooey pill) */
+.gooey-nav .gooey-nav__item:not([data-active]) .gooey-nav__link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
