@@ -277,8 +277,10 @@ void main() {
   float printA = 1.0;
   if (uMode < 0.5) {
     float k = dots(p, base, coverage(photo(center(p, base), lod, 0.5)), 0.0, grow);
-    print = uInk;
-    printA = k;
+        // Solid backing under the portrait so the animated hero background does not show through the gaps between dots.
+    float sil = smoothstep(0.5, 0.85, photo(p, lod, 0.0).a) * grow;
+    print = mix(uPaper, uInk, k);
+    printA = max(k, sil);
   } else if (uMode < 1.5) {
     float second = base + 0.5236;
     float tA = coverage(photo(center(p, base), lod, 0.5));
