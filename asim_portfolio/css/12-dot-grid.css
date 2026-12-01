@@ -16,9 +16,13 @@
 
 /* Let the dots show through the sections */
 .section-muted,
-.section-dark,
-.contact-section {
+.section-dark {
   background: transparent;
+}
+
+/* Contact has its own background (ShapeGrid) */
+.contact-section {
+  background: var(--bg);
 }
 
 /* Hero keeps its own solid dark background + slats, so no dots there */
