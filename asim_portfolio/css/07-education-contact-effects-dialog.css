@@ -36,7 +36,11 @@
   overflow: hidden;
   pointer-events: none;
 }
-
+/* Keep contact text, button and links above the grid */
+.contact-inner{
+  position:relative;
+  z-index:2;
+}
 .shape-grid-canvas {
   position: absolute;
   top: 0;
