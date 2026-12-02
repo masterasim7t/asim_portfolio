@@ -292,7 +292,7 @@
   line-height: 1;
   font-family: var(--font-head);
 }
-/* Skills: fit the whole section in one screen (laptop / desktop) */
+/* Skills: one screen, cleaner spacing (laptop / desktop) */
 @media (min-width: 901px) {
   #skills {
     min-height: 100svh;
@@ -300,17 +300,27 @@
     flex-direction: column;
     justify-content: center;
     box-sizing: border-box;
-    padding: 84px 0 24px;
+    padding: 96px 0 36px;
   }
-  #skills .section-heading { margin-bottom: clamp(8px, 1.6svh, 18px); }
-  #skills .eyebrow { margin-bottom: .5rem; }
-  #skills .section-heading h2 { font-size: clamp(1.5rem, 4.4svh, 2.6rem); line-height: 1.1; }
-  #skills .section-lead { margin-top: .5rem; font-size: clamp(.85rem, 1.8svh, 1.05rem); }
-  .skill-loops { gap: clamp(6px, 1.4svh, 16px); margin-top: 0; }
-  .skill-loop .tech-heading { height: clamp(40px, 6svh, 60px); }
+
+  /* title on one line instead of two */
+  #skills .section-heading { margin-bottom: clamp(14px, 3svh, 32px); }
+  #skills .eyebrow { margin-bottom: .6rem; }
+  #skills .section-heading h2 {
+    font-size: clamp(1.6rem, 5svh, 2.8rem);
+    line-height: 1.1;
+  }
+  #skills .section-heading h2 br { display: none; }
+  #skills .section-heading h2 em { margin-left: .3em; }
+  #skills .section-lead { margin-top: .6rem; font-size: clamp(.85rem, 1.8svh, 1.05rem); }
+
+  /* clear gap BETWEEN groups, tight gap INSIDE each group */
+  .skill-loops { gap: clamp(14px, 3.4svh, 40px); margin-top: 0; }
+  .skill-loop .tech-heading { height: clamp(44px, 6svh, 64px); margin-bottom: -4px; }
 }
 
 /* Short laptop screens: drop the intro line so everything still fits */
 @media (min-width: 901px) and (max-height: 720px) {
   #skills .section-lead { display: none; }
+  .skill-loops { gap: 10px; }
 }
