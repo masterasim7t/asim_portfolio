@@ -1,4 +1,3 @@
-
 /*
  * TechText (React Bits) — vanilla JS port. Logic copied from the React component.
  * Usage: <h3 class="tech-heading" data-text="MARKETING"></h3>
@@ -132,7 +131,11 @@
 
     const palette = s => {
       const current = getComputedStyle(container).color || '#000000';
-      const pick = value => (!value || INHERIT.test(String(value).trim()) ? current : value);
+      const resolve = value => {
+        const m = /^var\(\s*(--[^,)\s]+)/.exec(String(value).trim());
+        return m ? getComputedStyle(container).getPropertyValue(m[1]).trim() || current : value;
+      };
+      const pick = value => (!value || INHERIT.test(String(value).trim()) ? current : resolve(value));
       return { ink: pick(s.color), accent: pick(s.accentColor) };
     };
 
@@ -143,7 +146,7 @@
       target.textBaseline = 'alphabetic';
     };
 
-    const sprite = (s, view, glyph, stroke, ink) => {
+    const sprite = (s, view, glyph, stroke, ink, accent) => {
       const pad = Math.ceil(s.strokeWidth * 2 + 4);
       const left = glyph.box.x1 - pad;
       const top = glyph.box.y1 - pad;
@@ -161,7 +164,7 @@
         c.lineJoin = 'round';
         c.lineWidth = s.strokeWidth * 2;
         c.lineCap = 'butt';
-        c.strokeStyle = ink;
+        c.strokeStyle = accent;
         if (s.lineStyle !== 'solid') c.setLineDash([Math.max(1, s.dashLength), Math.max(1, s.dashGap)]);
         c.strokeText(glyph.char, glyph.x, view.baseline);
         c.setLineDash([]);
@@ -176,9 +179,9 @@
       return { image, left, top };
     };
 
-    const ensureLayout = (s, ink) => {
+    const ensureLayout = (s, ink, accent) => {
       const key = [
-        s.text, family(s), s.fontWeight, s.fontSize, s.letterSpacing, s.align, ink,
+        s.text, family(s), s.fontWeight, s.fontSize, s.letterSpacing, s.align, ink, accent,
         s.dashLength, s.dashGap, s.strokeWidth, s.lineStyle, width, height, dpr
       ].join('|');
       if (key === layoutKey && word) return word;
@@ -268,8 +271,8 @@
           cells: null,
           assembled: 0,
           index: i,
-          fill: sprite(s, next, base, false, ink),
-          dashes: sprite(s, next, base, true, ink)
+          fill: sprite(s, next, base, false, ink, accent),
+          dashes: sprite(s, next, base, true, ink, accent)
         });
       });
       if (dragging >= 0 && glyphs[dragging]?.index !== previous[dragging]?.index) dragging = -1;
@@ -659,7 +662,7 @@
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
       const { ink, accent } = palette(s);
-      const view = ensureLayout(s, ink);
+      const view = ensureLayout(s, ink, accent);
       const damping = 2 * Math.sqrt(SPRING) * (1 - clamp01(s.bounce) * 0.96);
 
       if (s.intro !== introKind) {
