@@ -690,7 +690,44 @@ void main() {
     const refresh = () => { applyPalette(); render(); wake(); };
     const mo = new MutationObserver(refresh);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
-    mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+       mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+
+    // ---- Scroll-spy: move the highlight (with the rubber animation) to the section in view ----
+    const sectionEls = items.map(item =>
+      item.href && item.href.charAt(0) === '#' && item.href.length > 1 ? document.querySelector(item.href) : null
+    );
+    if (sectionEls.some(Boolean)) {
+      let lock = false;
+      let lockTimer = 0;
+      let queued = false;
+      const spy = () => {
+        queued = false;
+        if (lock) return;
+        const probe = window.innerHeight * 0.4;
+        let index = 0;
+        sectionEls.forEach((el, i) => {
+          if (el && el.getBoundingClientRect().top <= probe) index = i;
+        });
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) index = items.length - 1;
+        select(index);
+      };
+      const request = () => {
+        if (!queued) { queued = true; requestAnimationFrame(spy); }
+      };
+      // While a nav click is smooth-scrolling, don't let the spy fight it; resume once scrolling stops.
+      const hold = ms => {
+        lock = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => { lock = false; request(); }, ms);
+      };
+      list.addEventListener('click', () => hold(1200));
+      window.addEventListener('scroll', () => {
+        if (lock) hold(140);
+        else request();
+      }, { passive: true });
+      request();
+    }
   }
 
   document.querySelectorAll('.rubber-nav').forEach(init);
