@@ -88,7 +88,7 @@
 .shuffle-text {
   display: inline-block;
   font: 700 clamp(21px, 3vw, 32px)/1.2 var(--font-head);
-  color: var(--accent);
+  color: var(--ink);
   white-space: normal;
 }
 
