@@ -106,6 +106,7 @@
     const lift = new Spring(1, 320, 26, 1, 0.0005);
     const sheen = new Spring(0, 320, 26, 1, 0.002);
     const springs = [turn, tiltX, tiltY, lift, sheen];
+
     const CHARS = '01<>/\\{}[]#$%&*+=?ABCDEFGHJKMNPQRSTUVWXYZ';
     let decRun = 0;
     const decEls = () => [...back.querySelectorAll('.skill-back-title, .skill-chips li')];
@@ -132,6 +133,7 @@
       };
       requestAnimationFrame(tick);
     };
+
     const applyShown = () => {
       root.setAttribute('aria-pressed', String(shown));
       front.inert = shown;
@@ -139,6 +141,7 @@
       front.setAttribute('aria-hidden', String(shown));
       back.setAttribute('aria-hidden', String(!shown));
       if (reduce) root.setAttribute('data-fade', shown ? 'back' : 'front');
+      shown ? decodeBack() : restoreBack();
     };
 
     const render = () => {
