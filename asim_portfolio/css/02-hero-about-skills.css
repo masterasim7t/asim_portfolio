@@ -272,7 +272,7 @@
 .skill-loop .tech-heading {
   display: block;
   margin: 0;
-  height: clamp(120px, 15vw, 200px);
+  height: clamp(64px, 7vw, 100px);
   font-family: var(--font-head);
   font-weight: 700;
   color: var(--ink);
