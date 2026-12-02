@@ -259,3 +259,10 @@
     left: calc(50% - min(72svh, 50vw, 860px) * 0.295 - 120px);
   }
 }
+/* Hold-to-gather on touch: no long-press callout / text selection / tap flash in the hero */
+#home {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
