@@ -22,7 +22,7 @@ if (el) {
     vignette: 0.3,
     mouseInteraction: true,
     pulseOnClick: true,
-    holdToGather: !coarse,
+    holdToGather: true,
     onError: (e) => {
       console.error('[aero] FAILED:', e);
       el.style.background = 'radial-gradient(circle at 50% 40%, #2a1d3d, #0d0a12)';
@@ -55,7 +55,11 @@ if (el) {
     requestAnimationFrame(sample);
   };
   setTimeout(() => requestAnimationFrame(sample), 1500);
-
+  // Touch: a long-press must not open the browser's context menu / text-selection (it cancels the hold)
+  if (coarse) {
+    const hero = document.getElementById('home');
+    if (hero) hero.addEventListener('contextmenu', e => e.preventDefault());
+  }
   // On touch screens, stop the shards while the finger is scrolling so scrolling never competes with WebGPU
   if (coarse) {
     let scrolling = false;
