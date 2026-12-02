@@ -93,7 +93,7 @@
       speed: num(d.speed, 2),
       curveAmount: num(d.curveAmount, 400),
       direction: d.direction === 'right' ? 'right' : 'left',
-      fontSize: num(d.fontSize, 40),
+      fontSize: num(d.fontSize, 20),
       fontWeight: d.fontWeight || 700,
       letterSpacing: num(d.letterSpacing, 0),
       separator: d.separator === undefined ? '✦' : d.separator,
