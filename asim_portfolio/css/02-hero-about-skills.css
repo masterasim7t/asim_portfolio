@@ -266,3 +266,27 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+/* ===== Skills: CurvedLoop strips ===== */
+.skill-loops { display: grid; gap: clamp(18px, 3vw, 34px); margin-top: clamp(8px, 2vw, 24px); }
+.skill-loop { color: var(--ink); }
+.skill-loop h3 {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 2px;
+  font: 700 .8rem/1 var(--font-head);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted);
+}
+.skill-loop h3::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.curved-loop-jacket { display: flex; align-items: center; justify-content: center; width: 100%; overflow: hidden; }
+.curved-loop-svg {
+  width: 100%;
+  aspect-ratio: 100 / 12;
+  overflow: visible;
+  display: block;
+  fill: currentColor;
+  -webkit-user-select: none;
+  user-select: none;
+  text-transform: uppercase;
+  line-height: 1;
+  font-family: var(--font-head);
+}
