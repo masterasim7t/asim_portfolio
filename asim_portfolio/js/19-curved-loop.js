@@ -99,6 +99,7 @@
       separator: d.separator === undefined ? '✦' : d.separator,
       separatorColor: d.separatorColor || '',
       color: d.color || 'currentColor',
+      altColor: d.altColor || '',
       edgeFade: num(d.edgeFade, 0),
       scrollBoost: num(d.scrollBoost, 0),
       interactive: bool(d.interactive, true),
@@ -107,7 +108,14 @@
 
     const body = o.text.replace(/\s+$/, '');
     const mark = String(o.separator ?? '').trim();
-    const text = mark ? `${body} ${mark} ` : `${body} `;
+    let items = null;
+    if (o.altColor) {
+      const splitter = mark && body.includes(mark) ? mark : '✦';
+      items = body.split(splitter).map(t => t.trim()).filter(Boolean);
+      if (items.length % 2 === 1) items = items.concat(items); /* even count keeps colours steady at the wrap point */
+    }
+    const glue = mark ? ` ${mark} ` : ' ';
+    const text = items ? items.join(glue) + glue : mark ? `${body} ${mark} ` : `${body} `;
     const accent = Boolean(mark && o.separatorColor);
     const ring = o.shape === 'circle';
     const pathId = `curve-${Math.random().toString(36).slice(2, 9)}`;
@@ -177,7 +185,21 @@
       if (key !== built) {
         built = key;
         textPath.textContent = '';
-        if (accent) {
+        if (items) {
+          for (let i = 0; i < copies; i++) {
+            items.forEach((item, k) => {
+              if (k % 2) {
+                const t = el('tspan');
+                t.style.fill = o.altColor;
+                t.textContent = item;
+                textPath.appendChild(t);
+              } else {
+                textPath.appendChild(document.createTextNode(item));
+              }
+              textPath.appendChild(document.createTextNode(glue));
+            });
+          }
+        } else if (accent) {
           for (let i = 0; i < copies; i++) {
             textPath.appendChild(document.createTextNode(`${body} `));
             const t = el('tspan', { fill: o.separatorColor });
