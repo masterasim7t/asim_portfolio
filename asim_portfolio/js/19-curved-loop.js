@@ -13,7 +13,7 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const XML_NS = 'http://www.w3.org/XML/1998/namespace';
   const VIEW_WIDTH = 1440;
-  const VIEW_HEIGHT = 70;
+  const VIEW_HEIGHT = 50;
   const MAX_FLING = 4000;
   const WAVE_LENGTH = 960;
   const RING_RADIUS = 2.2;
