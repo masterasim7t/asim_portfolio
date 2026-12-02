@@ -280,7 +280,7 @@
 .curved-loop-jacket { display: flex; align-items: center; justify-content: center; width: 100%; overflow: hidden; }
 .curved-loop-svg {
   width: 100%;
-  aspect-ratio: 100 / 12;
+  aspect-ratio: 1440 / 70;
   overflow: visible;
   display: block;
   fill: currentColor;
