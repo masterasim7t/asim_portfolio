@@ -316,7 +316,7 @@
 
   /* clear gap BETWEEN groups, tight gap INSIDE each group */
   .skill-loops { gap: clamp(22px, 5.4svh, 60px); margin-top: 0; }
-  .skill-loop .tech-heading { height: clamp(44px, 6svh, 64px); margin-bottom: -4px; }
+  .skill-loop .tech-heading { height: clamp(44px, 6svh, 64px); margin-bottom: -12px; }
 }
 
 /* Short laptop screens: drop the intro line so everything still fits */
