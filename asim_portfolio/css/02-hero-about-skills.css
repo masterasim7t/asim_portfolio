@@ -269,6 +269,16 @@
 /* ===== Skills: CurvedLoop strips ===== */
 .skill-loops { display: grid; gap: clamp(18px, 3vw, 34px); margin-top: clamp(8px, 2vw, 24px); }
 .skill-loop { color: var(--ink); }
+.skill-loop .tech-heading {
+  display: block;
+  margin: 0;
+  height: clamp(120px, 15vw, 200px);
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--ink);
+}
+.tech-text { position: relative; width: 100%; touch-action: pan-y; user-select: none; }
+.tech-text-canvas { display: block; width: 100%; height: 100%; }
 .skill-loop h3 {
   display: flex; align-items: center; gap: 10px;
   margin: 0 0 2px;
