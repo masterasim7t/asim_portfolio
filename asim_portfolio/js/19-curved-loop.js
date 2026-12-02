@@ -110,8 +110,7 @@
     const mark = String(o.separator ?? '').trim();
     let items = null;
     if (o.altColor) {
-      const splitter = mark && body.includes(mark) ? mark : '✦';
-      items = body.split(splitter).map(t => t.trim()).filter(Boolean);
+      items = body.split(/\s+[✦✧★☆•·∙⋅●○◦‧.|\/–—-]\s+|\s*[✦✧•·∙⋅●‧|]\s*/).map(t => t.trim()).filter(Boolean);
       if (items.length % 2 === 1) items = items.concat(items); /* even count keeps colours steady at the wrap point */
     }
     const glue = mark ? ` ${mark} ` : ' ';
