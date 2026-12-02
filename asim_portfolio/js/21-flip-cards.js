@@ -106,7 +106,32 @@
     const lift = new Spring(1, 320, 26, 1, 0.0005);
     const sheen = new Spring(0, 320, 26, 1, 0.002);
     const springs = [turn, tiltX, tiltY, lift, sheen];
-
+    const CHARS = '01<>/\\{}[]#$%&*+=?ABCDEFGHJKMNPQRSTUVWXYZ';
+    let decRun = 0;
+    const decEls = () => [...back.querySelectorAll('.skill-back-title, .skill-chips li')];
+    const restoreBack = () => {
+      decRun++;
+      decEls().forEach(e => { if (e._t) e.textContent = e._t; });
+    };
+    const decodeBack = () => {
+      restoreBack();
+      if (reduce) return;
+      const els = decEls(), run = decRun, t0 = performance.now();
+      els.forEach(e => { e._t = e._t || e.textContent; });
+      const tick = now => {
+        if (run !== decRun) return;
+        let busy = false;
+        els.forEach((e, k) => {
+          const t = (now - t0 - k * 120) / 600;
+          if (t >= 1) { e.textContent = e._t; return; }
+          busy = true;
+          const cut = Math.max(0, t) * e._t.length;
+          e.textContent = [...e._t].map((c, i) => (c === ' ' || i < cut) ? c : CHARS[Math.random() * CHARS.length | 0]).join('');
+        });
+        if (busy) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
     const applyShown = () => {
       root.setAttribute('aria-pressed', String(shown));
       front.inert = shown;
