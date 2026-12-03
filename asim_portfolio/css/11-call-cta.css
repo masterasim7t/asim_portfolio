@@ -102,11 +102,11 @@
 
 /* Small version for the header */
 .call-cta--small {
-  --cta-w: 168px;
-  --cta-h: 44px;
+  --cta-w: 178px;
+  --cta-h: 48px;
   --cta-pad: 3px;
-  --cta-handle: 56px;
-  font-size: 0.8rem;
+  --cta-handle: 60px;
+  font-size: 0.95rem;
 }
 .call-cta--small .call-cta__arrow,
 .call-cta--small .call-cta__phone {
