@@ -20,7 +20,7 @@
 
 /* layout */
 .skill-flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:clamp(8px,2vw,24px)}
-.skill-flip{height:clamp(150px,24svh,230px)}
+.skill-flip{height:auto;aspect-ratio:16/7;min-height:210px;min-width:0}
 .skill-front,.skill-back{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,2vw,26px)}
 .skill-front .tech-heading{display:block;width:100%;height:clamp(56px,9svh,90px);margin:0;font-family:var(--font-head);font-weight:700;color:var(--ink)}
 .skill-hint{position:absolute;right:16px;bottom:12px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
