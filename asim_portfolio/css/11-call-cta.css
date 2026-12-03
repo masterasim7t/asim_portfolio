@@ -34,7 +34,7 @@
 .call-cta__label {
   position: absolute;
   left: calc(var(--cta-handle) + var(--cta-pad) * 2);
-  right: 0;
+  right: 12px;
   padding-left: 0;
   text-align: center;
   transition: opacity 0.25s ease;
