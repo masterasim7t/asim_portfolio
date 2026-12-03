@@ -1,7 +1,7 @@
 /* "Let's talk" call button — dark pill with a green handle that slides across and rings */
 .call-cta {
-  --cta-w: 380px;
-  --cta-h: 68px;
+  --cta-w: 350px;
+  --cta-h: 60px;
   --cta-pad: 4px;            /* gap between the pill edge and the green handle */
   --cta-handle: 100px;       /* resting width of the green handle */
   --cta-green: #2efc49;
