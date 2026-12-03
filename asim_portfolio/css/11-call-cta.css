@@ -118,5 +118,10 @@
   height: 18px;
 }
 @media (max-width: 639px) {
-  .call-cta--small { --cta-w: 144px; --cta-h: 40px; --cta-handle: 48px; font-size: 0.85rem; }
+  .call-cta--small {
+    --cta-w: 160px;
+    --cta-h: 42px;
+    --cta-handle: 50px;
+    font-size: 0.8rem;
+  }
 }
