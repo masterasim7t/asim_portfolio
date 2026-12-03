@@ -30,5 +30,9 @@
 .skill-chips li{font-size:clamp(.85rem,1.2vw,1rem);color:var(--ink)}
 @media (max-width:700px){
   .skill-flips{grid-template-columns:1fr}
-  .skill-flip{height:170px}
 }
+/* ===== Skill card images (16:7) ===== */
+.skill-front .skill-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.skill-front .tech-heading{position:relative;z-index:1;color:#fff}
+.skill-front:has(.skill-img)::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.05) 60%);pointer-events:none}
+.skill-front:has(.skill-img) .skill-hint{z-index:2;color:#fff}
