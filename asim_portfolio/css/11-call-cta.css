@@ -106,7 +106,7 @@
   --cta-h: 44px;
   --cta-pad: 3px;
   --cta-handle: 56px;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 .call-cta--small .call-cta__arrow,
 .call-cta--small .call-cta__phone {
