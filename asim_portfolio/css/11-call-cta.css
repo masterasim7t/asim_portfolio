@@ -32,7 +32,11 @@
 
 /* Label sits centered in the space to the right of the handle */
 .call-cta__label {
-  padding-left: calc(var(--cta-handle) + var(--cta-pad) * 2);
+  position: absolute;
+  left: calc(var(--cta-handle) + var(--cta-pad) * 2);
+  right: 0;
+  padding-left: 0;
+  text-align: center;
   transition: opacity 0.25s ease;
 }
 
