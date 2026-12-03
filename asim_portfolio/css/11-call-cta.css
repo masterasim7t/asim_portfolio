@@ -1,9 +1,9 @@
 /* "Let's talk" call button — dark pill with a green handle that slides across and rings */
 .call-cta {
-  --cta-w: 270px;
-  --cta-h: 80px;
-  --cta-pad: 4px;            /* gap between the pill edge and the green handle */
-  --cta-handle: 100px;       /* resting width of the green handle */
+  --cta-w: 220px;
+  --cta-h: 52px;
+  --cta-pad: 3px;            /* gap between the pill edge and the green handle */
+  --cta-handle: 64px;       /* resting width of the green handle */
   --cta-green: #2efc49;
   --cta-dark: #1f1f1f;
   --cta-ease: cubic-bezier(0.65, 0, 0.2, 1);
@@ -106,11 +106,11 @@
 
 /* Small version for the header */
 .call-cta--small {
-  --cta-w: 270px;
-  --cta-h: 80px;
+  --cta-w: 220px;
+  --cta-h: 52px;
   --cta-pad: 3px;
-  --cta-handle: 56px;
-  font-size: 0.8rem;
+  --cta-handle: 64px;
+  font-size: 0.9rem;
 }
 .call-cta--small .call-cta__arrow,
 .call-cta--small .call-cta__phone {
