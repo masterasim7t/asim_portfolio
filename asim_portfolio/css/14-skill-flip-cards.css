@@ -20,7 +20,7 @@
 
 /* layout */
 .skill-flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:clamp(8px,2vw,24px)}
-.skill-flip{height:auto;aspect-ratio:16/7;min-height:210px;min-width:0}
+.skill-flip{height:clamp(170px,22vw,225px);aspect-ratio:auto;min-height:0;min-width:0}
 .skill-front,.skill-back{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,2vw,26px)}
 .skill-front .tech-heading{display:block;width:100%;height:clamp(56px,9svh,90px);margin:0;font-family:var(--font-head);font-weight:700;color:var(--ink)}
 .skill-hint{position:absolute;right:16px;bottom:12px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -31,8 +31,38 @@
 @media (max-width:700px){
   .skill-flips{grid-template-columns:1fr}
 }
-/* ===== Skill card images (16:7) ===== */
-.skill-front .skill-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
-.skill-front .tech-heading{position:relative;z-index:1;color:#fff}
-.skill-front:has(.skill-img)::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.05) 60%);pointer-events:none}
+/* ===== Skill card images: blurred, clear on hover, centered heading ===== */
+.skill-front .skill-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;display:block;
+  pointer-events:none;-webkit-user-drag:none;user-select:none;
+  filter:blur(4px) brightness(.6);
+  transform:scale(1.08); /* hides the soft blurred edges */
+  transition:filter .45s ease, transform .45s ease;
+}
+.skill-flip:hover .skill-img,
+.skill-flip:focus-visible .skill-img{
+  filter:blur(0) brightness(.9);
+  transform:scale(1);
+}
+
+/* heading centered on the image */
+.skill-front .tech-heading{
+  position:absolute;left:0;right:0;top:50%;
+  transform:translateY(-50%);
+  z-index:1;color:#fff;
+  height:clamp(56px,9svh,90px);
+  padding:0 clamp(10px,2vw,24px);box-sizing:border-box;
+}
+
+.skill-front:has(.skill-img)::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,.1) 60%);
+  pointer-events:none;
+}
 .skill-front:has(.skill-img) .skill-hint{z-index:2;color:#fff}
+
+/* phones have no hover: keep the blur lighter so the image still shows */
+@media (hover:none){
+  .skill-front .skill-img{filter:blur(2px) brightness(.7)}
+}
