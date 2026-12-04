@@ -21,7 +21,6 @@
 /* contact + footer */
 .contact-section{
   color:var(--ink);
-  padding:clamp(44px,6vw,72px) 0;
   position:relative;
   isolation:isolate;
   overflow:hidden;
@@ -29,39 +28,28 @@
 }
 
 /* ShapeGrid background — Contact section only */
-.contact-shape-grid {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
+.contact-shape-grid{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
 }
-/* Keep contact text, button and links above the grid */
-.contact-inner{
-  position:relative;
-  z-index:2;
+.shape-grid-canvas{
+  position:absolute;
+  top:0;
+  left:0;
+  display:block;
+  transform-origin:0 0;
 }
-.shape-grid-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  transform-origin: 0 0;
-}
-  
-/* Keep contact content above the cursor trail */
-.contact-inner{
-  position:relative;
-  z-index: 2;
-}
-.contact-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,6vw,80px);align-items:start}
+
+.contact-inner{position:relative;z-index:2}
 .contact-copy p{color:var(--muted);max-width:46ch;margin-bottom:1.6rem}
 .contact-details{display:grid;gap:22px}
 .contact-block small{display:block;font:700 .68rem/1 var(--font-head);letter-spacing:.16em;color:var(--ink);margin-bottom:6px}
 .contact-block a{font-size:1.15rem;font-weight:600}
 .contact-block a:hover{color:var(--ink)}
 .footer{background:var(--bg);color:var(--muted);padding:30px 0;font-size:.9rem}
-.footer .section-wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .footer p{margin:0}
 .footer .brand{color:var(--ink)}
 
@@ -74,7 +62,6 @@
 .dialog-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 .dialog-foot a{color:var(--ink);font-weight:700}
 
-
 /* ===== CONTACT + FOOTER — FINAL ===== */
 .contact-section{
   min-height:calc(100svh - 70px);
@@ -84,7 +71,7 @@
 }
 
 .contact-section .contact-inner{
-  display:grid !important;
+  display:grid;
   grid-template-columns:1.2fr .8fr;
   column-gap:clamp(30px,6vw,80px);
   align-items:center;
@@ -113,6 +100,7 @@
 
 .footer .footer-inner{
   display:flex;
+  flex-wrap:nowrap;
   align-items:center;
   justify-content:space-between;
   width:min(1200px, calc(100% - 48px));
@@ -124,28 +112,5 @@
   .contact-section .contact-inner{
     grid-template-columns:1fr;
     gap:28px;
-  }
-}
-/* ==========================================
-   MOBILE — KEEP ORIGINAL STACKED LAYOUT
-   ========================================== */
-
-@media (max-width: 1000px) {
-
-  .contact-section .contact-inner {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 35px;
-  }
-
-  .contact-section .contact-copy,
-  .contact-section .contact-details {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .footer .footer-inner {
-    flex-wrap: wrap;
-    justify-content: space-between;
   }
 }
