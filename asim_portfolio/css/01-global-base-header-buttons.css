@@ -62,3 +62,10 @@ ul{margin:.6rem 0 0;padding-left:1.1rem}
 .button-light{background:var(--accent);color:#fff}
 .button-jelly:hover,.button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 24px rgba(168,85,247,.25)}
 .text-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);background:none;border:0;padding:0;font-family:inherit;font-size:.95rem;cursor:pointer}
+html {
+  scroll-behavior: smooth;
+}
+
+#contact {
+  scroll-margin-top: 90px; /* keeps the section from hiding under the sticky header */
+}
