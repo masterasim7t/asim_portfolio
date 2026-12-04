@@ -154,3 +154,16 @@
     transform: translateX(-12px);
   }
 }
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* brand left, copyright right */
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
