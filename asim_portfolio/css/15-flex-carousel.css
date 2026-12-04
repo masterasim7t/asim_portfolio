@@ -94,39 +94,4 @@
 .flex-carousel--static img { width: 100%; height: auto; border-radius: 10px; display: block; }
 .flex-carousel--static figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 14px; }
 .flex-carousel--static figcaption span { opacity: 0.6; font-size: 13px; }
-/* 1. Section fits the screen */
-#experience {
-  padding-top: 90px;
-  padding-bottom: 20px;
-}
 
-/* 2. Smaller heading */
-#experience h2 {
-  font-size: clamp(1.6rem, 5vh, 3rem);
-  margin-bottom: 8px;
-}
-
-#experience .section-lead {
-  font-size: 0.95rem;
-  margin-bottom: 16px;
-}
-
-/* 3. Smaller card (replace .CARD with your class) */
-#experience .CARD {
-  padding: 24px 32px;
-}
-
-#experience .CARD h3 {
-  font-size: clamp(1.3rem, 4vh, 2.2rem);
-}
-
-#experience .CARD h4 {
-  font-size: 1.1rem;
-  margin-bottom: 10px;
-}
-
-#experience .CARD li {
-  font-size: 0.95rem;
-  line-height: 1.4;
-  margin-bottom: 6px;
-}
