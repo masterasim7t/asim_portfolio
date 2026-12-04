@@ -48,16 +48,7 @@
   display: block;
   transform-origin: 0 0;
 }
-  15%{
-    opacity:.85;
-    scale:1.15;
-  }
-  100%{
-    opacity:0;
-    scale:.65;
-  }
-}
-
+  
 /* Keep contact content above the cursor trail */
 .contact-inner{
   position:relative;
@@ -84,79 +75,57 @@
 .dialog-foot a{color:var(--ink);font-weight:700}
 
 
-/* ==========================================
-   CONTACT SECTION — FINAL DESKTOP POSITION
-   ========================================== */
-
-@media (min-width: 1001px) {
-
-  .contact-section {
-    padding-top: 65px;
-    padding-bottom: 65px;
-  }
-
-  .contact-section .contact-inner {
-    display: grid !important;
-    grid-template-columns: 1.2fr 0.8fr !important;
-    column-gap: 80px;
-    row-gap: 0;
-    align-items: center !important;
-    width: 100%;
-  }
-
-  /* Left side: heading and description */
-  .contact-section .contact-copy {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: center;
-    margin: 0;
-  }
-
-  /* Right side: email and phone */
-  .contact-section .contact-details {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 38px;
-    margin: 0;
-    width: 100%;
-  }
-
-  .contact-section .contact-block {
-    width: 100%;
-    margin: 0;
-  }
-
-  .contact-section .contact-block a {
-    display: inline-block;
-  }
-
-  /* Footer */
-  .footer .footer-inner {
-    display: flex !important;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between !important;
-    width: 100%;
-    flex-wrap: nowrap;
-    gap: 20px;
-  }
-
-  .footer .footer-inner .brand {
-    margin-right: auto;
-  }
-
-  .footer .footer-copy {
-    margin-left: auto;
-    text-align: right;
-  }
+/* ===== CONTACT + FOOTER — FINAL ===== */
+.contact-section{
+  min-height:calc(100svh - 70px);
+  padding:90px 0 30px;
+  display:flex;
+  align-items:center;
 }
 
+.contact-section .contact-inner{
+  display:grid !important;
+  grid-template-columns:1.2fr .8fr;
+  column-gap:clamp(30px,6vw,80px);
+  align-items:center;
+  width:min(1200px, calc(100% - 48px));
+  margin-inline:auto;
+}
 
+.contact-section .contact-copy{margin:0}
+
+.contact-section h2{
+  font-size:clamp(2rem,8vh,4.5rem);
+  line-height:1.05;
+  margin:8px 0 12px;
+}
+
+.contact-section .contact-details{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(20px,4vh,38px);
+  margin:0;
+}
+
+.contact-section .contact-block{margin:0}
+
+.footer{padding:20px 0}
+
+.footer .footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:min(1200px, calc(100% - 48px));
+  margin-inline:auto;
+  gap:20px;
+}
+
+@media (max-width:1000px){
+  .contact-section .contact-inner{
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+}
 /* ==========================================
    MOBILE — KEEP ORIGINAL STACKED LAYOUT
    ========================================== */
