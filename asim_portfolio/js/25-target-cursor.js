@@ -7,7 +7,8 @@
   var QUARTER = Math.PI / 2;
 
   function spring(state, goal, stiffness, damping, dt) {
-    var steps = 2, h = dt / steps;
+    // Sub-step so the spring stays stable even when a frame is slow (heavy pages).
+    var steps = Math.max(2, Math.ceil(dt * 240)), h = dt / steps;
     for (var i = 0; i < steps; i++) {
       state.v += (stiffness * (goal - state.x) - damping * state.v) * h;
       state.x += state.v * h;
@@ -16,19 +17,22 @@
 
   function TargetCursor(userOptions) {
     var defaults = {
-      targetSelector: '.cursor-target',
+      targetSelector: '.cursor-target',  // interactive things: boxed as a whole
+      textSelector: '',                  // text: boxed around the actual text only
+      blockSelector: '',                 // cards / animations / images: boxed as a whole
+      autoLabels: [],                    // [[selector, 'Label'], ...] used when no data-cursor-label
       cursorColor: '#ffffff',
       cursorColorOnTarget: null,
       spinDuration: 2,
       hoverDuration: 0.2,
       parallaxOn: true,
       hideDefaultCursor: true,
-      size: 36,
-      cornerSize: 12,
-      thickness: 3,
-      padding: 6,
+      size: 20,
+      cornerSize: 7,
+      thickness: 2,
+      padding: 4,
       matchRadius: true,
-      dotSize: 4,
+      dotSize: 3,
       blendMode: 'difference',
       showLabel: true,
       clickEffect: true,
@@ -80,7 +84,7 @@
       var halfW = { x: 0, v: 0 }, halfH = { x: 0, v: 0 };
       var radius = { x: 0, v: 0 }, turn = { x: 0, v: 0 };
       var lock = { x: 0, v: 0 }, press = { x: 0, v: 0 }, presence = { x: 0, v: 0 };
-      var target = null, targetRadius = 0, quarter = 0, spinSpeed = 0;
+      var target = null, targetText = false, targetRadius = 0, quarter = 0, spinSpeed = 0;
       var raf = 0, last = 0, lastLabel = '', lastColor = '', lastScope = null;
 
       function scopeOf() { return s.container || null; }
@@ -100,18 +104,50 @@
 
       function findTarget(x, y, element) {
         var node = element || document.elementFromPoint(x, y);
-        var found = (node && node.closest) ? node.closest(s.targetSelector) : null;
+        if (!node || !node.closest) return null;
         var scope = scopeOf();
-        if (found && scope && !scope.contains(found)) return null;
-        return found;
+        var found = null, isText = false;
+        if (s.targetSelector) found = node.closest(s.targetSelector);
+        if (!found && s.textSelector) {
+          found = node.closest(s.textSelector);
+          isText = !!found;
+        }
+        if (!found && s.blockSelector) found = node.closest(s.blockSelector);
+        if (!found) return null;
+        if (scope && !scope.contains(found)) return null;
+        return { el: found, text: isText };
+      }
+
+      // Box for a target. Text is measured around the real text, not the full-width block.
+      function rectOf(el, isText) {
+        var r = null;
+        if (isText) {
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          r = range.getBoundingClientRect();
+        }
+        if (!r || r.width < 2 || r.height < 2) r = el.getBoundingClientRect();
+        return r;
+      }
+
+      function labelOf(el) {
+        var own = el.getAttribute('data-cursor-label');
+        if (own) return own;
+        for (var i = 0; i < s.autoLabels.length; i++) {
+          if (el.matches(s.autoLabels[i][0])) return s.autoLabels[i][1];
+        }
+        return '';
       }
 
       function lockOn(next) {
-        if (next === target) return;
-        target = next;
+        var el = next ? next.el : null;
+        var isText = next ? next.text : false;
+        if (el === target && isText === targetText) return;
+        target = el;
+        targetText = isText;
         if (target) {
           quarter = Math.round(turn.x / QUARTER);
-          targetRadius = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0;
+          targetRadius = isText ? 0 : (parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0);
           spinSpeed = 0;
         }
       }
@@ -122,8 +158,8 @@
         last = now;
 
         if (target && !target.isConnected) lockOn(null);
-        var rect = target ? target.getBoundingClientRect() : null;
-        var locked = !!rect && pointer.inside;
+        var rect = target ? rectOf(target, targetText) : null;
+        var locked = !!rect && rect.width >= 2 && rect.height >= 2 && pointer.inside;
         var snapW = 4.6 / s.hoverDuration;
         var snapK = snapW * snapW;
         var snapC = 2 * 0.62 * snapW;
@@ -199,7 +235,7 @@
         dot.style.width = s.dotSize + 'px';
         dot.style.height = s.dotSize + 'px';
 
-        var text = s.showLabel && target ? target.getAttribute('data-cursor-label') || '' : '';
+        var text = s.showLabel && target ? labelOf(target) : '';
         if (text && text !== lastLabel) label.textContent = text;
         if (text) lastLabel = text;
         var shown = text ? Math.max(0, Math.min(1, lock.x)) : 0;
@@ -317,16 +353,47 @@
     window.targetCursor = TargetCursor({
       // Everything matching this selector gets locked onto. Add more classes here
       // (or add class="cursor-target" in index.html) to include more elements.
-      targetSelector: '.cursor-target, .site-header a, .theme-toggle, .menu-toggle, .button, .call-cta, .project-card, .text-link, .scroll-cue, .education-replay, .rm-replay, .contact-block a, .dialog-close, .dialog-foot a, .footer a',
+      // 1) Interactive things: the brackets wrap the whole element.
+      targetSelector: [
+        '.cursor-target', 'a', 'button', 'input', 'textarea', 'select', 'summary', 'label',
+        '[role="button"]', '.theme-toggle', '.menu-toggle', '.call-cta', '.button'
+      ].join(','),
+      // 2) Text: the brackets wrap only the text itself.
+      textSelector: [
+        'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'small', 'blockquote',
+        '.eyebrow', '.large-copy', '.shuffle-text', '.cover-kicker', '.cover-subtitle',
+        '.project-category', '.project-tags span', '.skill-chips span', '.footer span',
+        '.role-number', '.hold-cue', '.skill-hint', '.education-bar-copy'
+      ].join(','),
+      // 3) Cards, images, canvases and animations: the brackets wrap the whole block.
+      blockSelector: [
+        '.project-card', '.role-card', '.skill-flip', '.flip-card', '.exp-item', '.hobby-note',
+        '.education-bar', '.education-graph-wrap', '.contact-block', '.halftone-reveal-frame',
+        '.hero-shuffle-text', '.work-carousel', '.flex-carousel', '#milestoneCarousel',
+        '.logo-loop', 'img', 'canvas', 'svg', 'figure'
+      ].join(','),
+      // Small label shown above the brackets (a data-cursor-label attribute wins over these).
+      autoLabels: [
+        ['.project-card', 'View'],
+        ['.skill-flip, .flip-card', 'Flip'],
+        ['.flex-carousel, .work-carousel, #milestoneCarousel', 'Drag'],
+        ['.halftone-reveal-frame', 'Hold'],
+        ['a[href^="mailto:"]', 'Email'],
+        ['a[href^="tel:"], .call-cta', 'Call'],
+        ['.theme-toggle', 'Theme'],
+        ['.menu-toggle', 'Menu'],
+        ['.case-study-trigger', 'Open'],
+        ['.dialog-close', 'Close']
+      ],
       cursorColor: '#ffffff',
       cursorColorOnTarget: '#ff3b3b', // set to null to disable the color change
       spinDuration: 2,
       hoverDuration: 0.2,
-      size: 36,
-      cornerSize: 12,
-      thickness: 3,
-      padding: 6,
-      dotSize: 4,
+      size: 20,
+      cornerSize: 7,
+      thickness: 2,
+      padding: 4,
+      dotSize: 3,
       blendMode: 'difference',
       parallaxOn: true,
       matchRadius: true,
