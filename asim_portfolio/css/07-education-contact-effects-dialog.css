@@ -83,3 +83,100 @@
 .dialog-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 .dialog-foot a{color:var(--ink);font-weight:700}
 
+
+/* ==========================================
+   CONTACT SECTION — FINAL DESKTOP POSITION
+   ========================================== */
+
+@media (min-width: 1001px) {
+
+  .contact-section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .contact-section .contact-inner {
+    display: grid !important;
+    grid-template-columns: 1.2fr 0.8fr !important;
+    column-gap: 80px;
+    row-gap: 0;
+    align-items: center !important;
+    width: 100%;
+  }
+
+  /* Left side: heading and description */
+  .contact-section .contact-copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+  }
+
+  /* Right side: email and phone */
+  .contact-section .contact-details {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 38px;
+    margin: 0;
+    width: 100%;
+  }
+
+  .contact-section .contact-block {
+    width: 100%;
+    margin: 0;
+  }
+
+  .contact-section .contact-block a {
+    display: inline-block;
+  }
+
+  /* Footer */
+  .footer .footer-inner {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between !important;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 20px;
+  }
+
+  .footer .footer-inner .brand {
+    margin-right: auto;
+  }
+
+  .footer .footer-copy {
+    margin-left: auto;
+    text-align: right;
+  }
+}
+
+
+/* ==========================================
+   MOBILE — KEEP ORIGINAL STACKED LAYOUT
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+  .contact-section .contact-inner {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 35px;
+  }
+
+  .contact-section .contact-copy,
+  .contact-section .contact-details {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .footer .footer-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}
