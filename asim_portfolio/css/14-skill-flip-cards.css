@@ -27,7 +27,7 @@
 .skill-back{align-items:flex-start;gap:12px}
 .skill-back-title{margin:0;font-family:var(--font-head);font-weight:700;font-size:clamp(1rem,1.6vw,1.3rem);color:var(--accent)}
 .skill-chips{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none}
-.skill-chips li{font-size:clamp(.85rem,1.2vw,1rem);color:var(--ink)}
+.skill-chips li:not(:last-child)::after{content:" ·";margin-left:.3em}
 @media (max-width:700px){
   .skill-flips{grid-template-columns:1fr}
 }
