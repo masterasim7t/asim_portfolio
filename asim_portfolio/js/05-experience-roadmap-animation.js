@@ -136,6 +136,7 @@
   const io = new IntersectionObserver(sync, { rootMargin: '0px 0px -30% 0px' });
   items.forEach(it => io.observe(it));
   window.addEventListener('resize', sync);
+    window.addEventListener('scroll', sync, { passive: true });
   sync();
 
   // heading decodes once when it appears
