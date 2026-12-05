@@ -1,0 +1,69 @@
+/* ===== Skills: React Bits FlipCard (vanilla port) ===== */
+.flip-card{--fc-radius:22px;--fc-shadow:#000;--fc-shadow-o:.45;--fc-glare:.22;
+  position:relative;display:block;width:100%;max-width:100%;border-radius:var(--fc-radius);outline:none;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.flip-card[data-draggable]{cursor:grab}
+.flip-card[data-dragging]{cursor:grabbing}
+.flip-card:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+.flip-card__shadow{position:absolute;inset:12% 9% -5%;border-radius:var(--fc-radius);
+  background:color-mix(in srgb,var(--fc-shadow) calc(var(--fc-shadow-o)*100%),transparent);filter:blur(22px);pointer-events:none}
+.flip-card__rotor{position:absolute;inset:0;transform-style:preserve-3d}
+.flip-card__face{position:absolute;inset:0;overflow:hidden;border-radius:var(--fc-radius);
+  background:var(--card);color:var(--ink);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-card__face--back{transform:rotateY(180deg)}
+.flip-card[data-axis='x'] .flip-card__face--back{transform:rotateX(180deg)}
+.flip-card__glare{position:absolute;inset:0;pointer-events:none;opacity:var(--fc-sheen,0);
+  background:radial-gradient(circle farthest-side at var(--fc-gx,50%) var(--fc-gy,50%),
+  rgba(255,255,255,var(--fc-glare)) 0%,rgba(255,255,255,calc(var(--fc-glare)*.5)) 26%,rgba(255,255,255,calc(var(--fc-glare)*.12)) 60%,rgba(255,255,255,0) 100%)}
+.flip-card[data-fade] .flip-card__face{transform:none;opacity:0;backface-visibility:visible;-webkit-backface-visibility:visible;transition:opacity .2s ease}
+.flip-card[data-fade='front'] .flip-card__face--front,.flip-card[data-fade='back'] .flip-card__face--back{opacity:1}
+
+/* layout */
+.skill-flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:clamp(8px,2vw,24px)}
+.skill-flip{height:clamp(170px,22vw,225px);aspect-ratio:auto;min-height:0;min-width:0}
+.skill-front,.skill-back{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,2vw,26px)}
+.skill-front .tech-heading{display:block;width:100%;height:clamp(56px,9svh,90px);margin:0;font-family:var(--font-head);font-weight:700;color:var(--ink)}
+.skill-hint{position:absolute;right:16px;bottom:12px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.skill-back{align-items:flex-start;gap:12px}
+.skill-back-title{margin:0;font-family:var(--font-head);font-weight:700;font-size:clamp(1rem,1.6vw,1.3rem);color:var(--accent)}
+.skill-chips{display:flex;flex-wrap:wrap;gap:6px 0;margin:0;padding:0;list-style:none}
+.skill-chips li{display:flex;font-size:clamp(.85rem,1.2vw,1rem);color:var(--ink)}
+.skill-chips li:not(:last-child)::after{content:"·";margin:0 .75em}
+@media (max-width:700px){
+  .skill-flips{grid-template-columns:1fr}
+}
+/* ===== Skill card images: blurred, clear on hover, centered heading ===== */
+.skill-front .skill-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;display:block;
+  pointer-events:none;-webkit-user-drag:none;user-select:none;
+  filter:blur(4px) brightness(.6);
+  transform:scale(1.08); /* hides the soft blurred edges */
+  transition:filter .45s ease, transform .45s ease;
+}
+.skill-flip:hover .skill-img,
+.skill-flip:focus-visible .skill-img{
+  filter:blur(0) brightness(.9);
+  transform:scale(1);
+}
+
+/* heading centered on the image */
+.skill-front .tech-heading{
+  position:absolute;left:0;right:0;top:50%;
+  transform:translateY(-50%);
+  z-index:1;color:#fff;
+  height:clamp(56px,9svh,90px);
+  padding:0 clamp(10px,2vw,24px);box-sizing:border-box;
+}
+
+.skill-front:has(.skill-img)::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,.1) 60%);
+  pointer-events:none;
+}
+.skill-front:has(.skill-img) .skill-hint{z-index:2;color:#fff}
+
+/* phones have no hover: keep the blur lighter so the image still shows */
+@media (hover:none){
+  .skill-front .skill-img{filter:blur(2px) brightness(.7)}
+}
