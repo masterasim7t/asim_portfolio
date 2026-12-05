@@ -109,9 +109,20 @@
     shown = i;
     moveTo(i < 0 ? 0 : MILESTONES[i]);
   };
+    const STEP = 200;   // px of scroll per step (must match the 200px used in the CSS height)
+  const desktop = window.matchMedia('(min-width: 1001px)');
+  const sectionEl = document.getElementById('education');
   const sync = () => {
     let reached = -1;
-    items.forEach((it, k) => { if (it.getBoundingClientRect().top < window.innerHeight * TRIGGER) reached = k; });
+    if (desktop.matches) {
+      // desktop: section is pinned, each scroll step reveals the next item
+      const top = sectionEl.getBoundingClientRect().top;
+      if (top <= window.innerHeight * 0.25) {
+        reached = Math.min(items.length - 1, Math.floor(Math.max(0, -top) / STEP));
+      }
+    } else {
+      items.forEach((it, k) => { if (it.getBoundingClientRect().top < window.innerHeight * TRIGGER) reached = k; });
+    }
     if (reached > shown) reveal(reached);
     else if (reached < shown) rewind(reached);
   };
