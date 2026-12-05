@@ -89,3 +89,25 @@ html { scroll-padding-top: 0; }
   #education .edu-date { font-size: .65rem; }
   #education .hobby-note { margin-top: clamp(8px, 1.6vh, 16px); }
 }
+/* ===== Journey: pinned section, one scroll = one step (desktop) ===== */
+@media (min-width: 1001px) {
+  #education.section {
+    padding: 0;
+    height: calc(100vh + 520px);      /* 100vh + (2 steps x 200px) + 120px tail */
+  }
+  #education .education-grid {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    box-sizing: border-box;
+    padding-top: var(--sec-top);
+    align-items: center;
+    align-content: center;
+  }
+  #education .roadmap { position: static; }
+  /* map ko chhota/proportional rakhta hai, lamba nahi lagega */
+  #education .rm-stage {
+    width: min(100%, calc(58vh * 1.765));
+    margin: 0 auto;
+  }
+}
