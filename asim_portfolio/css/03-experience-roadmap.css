@@ -83,3 +83,22 @@ body.dark .roadmap{--road:#1a1a1a}
   .exp-item li{font-size:.84rem;line-height:1.45}
   .exp-foot{padding-top:.7rem;font-size:.75rem}
 }
+/* cursor-follow gradient inside the experience card */
+.exp-item::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  z-index:-1;               /* sits behind text, above card background */
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .35s ease;
+  background:radial-gradient(
+    500px circle at var(--mx,50%) var(--my,50%),
+    rgba(168,85,247,.22),
+    rgba(168,85,247,.08) 40%,
+    transparent 70%
+  );
+}
+.exp-item:hover::before{opacity:1}
+@media(hover:none){.exp-item::before{display:none}}
