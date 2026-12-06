@@ -1,12 +1,20 @@
-// Star-border hover effect on the experience logos only
+// Star-border on the experience cards (vanilla port of React Bits StarBorder).
+// A glowing star orbits the card border all the time; on hover / tap it speeds up and the border brightens.
 (() => {
-  const DURATION = 1.2, THICKNESS = 3, TRAIL = 0.35, GLOW = 0.8, STARS = 1, BLEED = 32, GAP = 5;
+  const SPEED = 420;        // px per second around the border (idle)
+  const HOVER_BOOST = 3.2;  // speed multiplier while hovered
+  const THICKNESS = 2;      // star / trail line width in px
+  const TRAIL_TIME = 0.6;   // trail length in seconds of travel (stretches when faster)
+  const GLOW = 0.7;         // bloom strength, 0 to 1
+  const STARS = 1;          // stars spaced evenly around the border (1-6)
+  const BLEED = 40;         // canvas room around the card for the glow
+
   const isDark = () => document.body.classList.contains('dark');
-  const starColor = () => (isDark() ? '255,255,255' : '0,0,0');
+  const rgbNow = () => (isDark() ? '255,255,255' : '0,0,0');
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const wrap = (v, t) => ((v % t) + t) % t;
-  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2);
+
   function outline(w, h, radius) {
     const r = Math.max(0, Math.min(radius, w / 2, h / 2));
     const arc = (Math.PI * r) / 2, across = Math.max(0, w - 2 * r), down = Math.max(0, h - 2 * r);
@@ -34,108 +42,109 @@
     }
     return pt;
   }
-  document.querySelectorAll('.exp-logo').forEach(img => {
-    const item = img.closest('.exp-item');
-    if (!item) return;
+
+  document.querySelectorAll('.exp-item').forEach(item => {
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
-    Object.assign(canvas.style, { position: 'absolute', display: 'none', pointerEvents: 'none', zIndex: '5' });
+    Object.assign(canvas.style, { position: 'absolute', pointerEvents: 'none', zIndex: '1', maxWidth: 'none', maxHeight: 'none' });
     item.appendChild(canvas);
     const ctx = canvas.getContext('2d');
-    let running = false, dpr = 1, w = 0, h = 0, radius = 0, box = null, detected = false;
     const pt = { x: 0, y: 0 };
-    // logos with transparent corners (e.g. a round logo): follow the visible circle instead of the image box
-    function detect() {
-      if (detected) return;
-      detected = true;
-      try {
-        const n = 100, cv = document.createElement('canvas');
-        cv.width = cv.height = n;
-        const cx = cv.getContext('2d');
-        cx.drawImage(img, 0, 0, n, n);
-        const d = cx.getImageData(0, 0, n, n).data;
-        const A = (x, y) => d[(y * n + x) * 4 + 3];
-        if (A(1, 1) < 20 && A(n - 2, 1) < 20 && A(1, n - 2) < 20) {
-          let x0 = n, y0 = n, x1 = 0, y1 = 0;
-          for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (A(x, y) > 20) {
-            if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-          }
-          box = { x: x0 / n, y: y0 / n, w: (x1 - x0 + 1) / n, h: (y1 - y0 + 1) / n };
-        }
-      } catch (e) { /* image not readable: fall back to the image box */ }
-    }
-    function place() {
-      detect();
-      const i = img.getBoundingClientRect(), c = item.getBoundingClientRect();
+    let w = 0, h = 0, dpr = 1, radius = 28, phase = 0, velocity = SPEED, boost = 0;
+    let hovered = false, onScreen = true, raf = 0, last = 0;
+
+    function measure() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const ox = box ? box.x * i.width : 0, oy = box ? box.y * i.height : 0;
-      w = box ? box.w * i.width : i.width;
-      h = box ? box.h * i.height : i.height;
-      radius = box ? Math.min(w, h) / 2 : (parseFloat(getComputedStyle(img).borderTopLeftRadius) || 0);
+      w = item.offsetWidth; h = item.offsetHeight;
+      radius = parseFloat(getComputedStyle(item).borderTopLeftRadius) || 0;
       Object.assign(canvas.style, {
-        left: (i.left + ox - c.left - item.clientLeft - BLEED) + 'px', top: (i.top + oy - c.top - item.clientTop - BLEED) + 'px',
-        width: (w + BLEED * 2) + 'px', height: (h + BLEED * 2) + 'px', display: 'block'
+        left: (-BLEED - item.clientLeft) + 'px', top: (-BLEED - item.clientTop) + 'px',
+        width: (w + BLEED * 2) + 'px', height: (h + BLEED * 2) + 'px'
       });
       canvas.width = Math.max(1, Math.round((w + BLEED * 2) * dpr));
       canvas.height = Math.max(1, Math.round((h + BLEED * 2) * dpr));
     }
+
     function stroke(x1, y1, x2, y2, width, style) {
       ctx.lineWidth = width; ctx.strokeStyle = style; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     }
-    function drawTrail(shape, head, length, alpha, rgb) {
-      if (length < 0.5 || alpha <= 0) return;
-      const steps = clamp(Math.ceil(length / 2), 2, 90);
+    function drawTrail(shape, head, length, rgb) {
+      if (length < 0.5) return;
+      const steps = clamp(Math.ceil(length / 3), 2, 120);
+      const dark = isDark();
       pointAt(shape, head, pt);
       let px = pt.x, py = pt.y;
       for (let k = 1; k <= steps; k++) {
         pointAt(shape, head - length * (k / steps), pt);
-        const u = 1 - (k - 0.5) / steps, fade = u * u * alpha;
+        const u = 1 - (k - 0.5) / steps, fade = u * u;
         ctx.lineCap = k === 1 ? 'round' : 'butt';
-        stroke(px, py, pt.x, pt.y, 2 + 6 * GLOW, `rgba(${rgb},${(fade * (isDark() ? 0.2 : 0.1) * GLOW).toFixed(3)})`);
+        stroke(px, py, pt.x, pt.y, 2 + 6 * GLOW, `rgba(${rgb},${(fade * (dark ? 0.2 : 0.1) * GLOW).toFixed(3)})`);
         stroke(px, py, pt.x, pt.y, THICKNESS, `rgba(${rgb},${fade.toFixed(3)})`);
         px = pt.x; py = pt.y;
       }
     }
-    function drawHead(x, y, alpha, rgb) {
-      const reach = 12 + 28 * GLOW;
+    function drawHead(x, y, rgb) {
+      const dark = isDark(), reach = 14 + 34 * GLOW;
       const g = ctx.createRadialGradient(x, y, 0, x, y, reach);
-      const a = (isDark() ? 0.4 : 0.12) * GLOW * alpha;
+      const a = (dark ? 0.45 : 0.14) * GLOW * (1 + 0.5 * boost);
       g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.25, `rgba(${rgb},${a * 0.4})`);
       g.addColorStop(0.6, `rgba(${rgb},${a * 0.1})`); g.addColorStop(1, `rgba(${rgb},0)`);
       ctx.fillStyle = g; ctx.fillRect(x - reach, y - reach, reach * 2, reach * 2);
     }
-    function draw(u) {
+
+    function draw() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (u <= 0 || u >= 1) return;
-      const off = (BLEED + THICKNESS / 2 - GAP) * dpr;
+      const off = (BLEED + THICKNESS / 2) * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, off, off);
       ctx.globalCompositeOperation = isDark() ? 'lighter' : 'source-over';
-      const rgb = starColor();
-      const shape = outline(Math.max(1, w - THICKNESS + 2 * GAP), Math.max(1, h - THICKNESS + 2 * GAP), radius - THICKNESS / 2 + GAP);
-      const e = ease(u), spacing = shape.total / STARS;
-      const length = Math.min(shape.total * TRAIL * Math.sin(Math.PI * e), spacing * 0.92);
-      const alpha = 1 - clamp((u - 0.85) / 0.15, 0, 1);
+      const rgb = rgbNow();
+      const shape = outline(Math.max(1, w - THICKNESS), Math.max(1, h - THICKNESS), radius - THICKNESS / 2);
+
+      // border lights up softly while hovered
+      if (boost > 0.01) {
+        ctx.lineWidth = THICKNESS + 1;
+        ctx.strokeStyle = `rgba(${rgb},${(boost * (isDark() ? 0.32 : 0.22)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, Math.max(1, w - THICKNESS), Math.max(1, h - THICKNESS), Math.max(0, shape.r));
+        ctx.stroke();
+      }
+
+      const spacing = shape.total / STARS;
+      const length = Math.min(Math.abs(velocity) * TRAIL_TIME, spacing * 0.9, shape.total * 0.3);
       for (let k = 0; k < STARS; k++) {
-        const head = e * shape.total + k * spacing;
-        drawTrail(shape, head, length, alpha, rgb);
+        const head = phase + k * spacing;
+        drawTrail(shape, head, length, rgb);
         pointAt(shape, head, pt);
-        drawHead(pt.x, pt.y, alpha, rgb);
+        drawHead(pt.x, pt.y, rgb);
       }
     }
-    function play() {
-      if (running || reduce) return;
-      running = true; place();
-      let t = 0, last = 0;
-      const frame = now => {
-        const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
-        last = now; t += dt;
-        if (t >= DURATION) { draw(0); canvas.style.display = 'none'; running = false; return; }
-        draw(t / DURATION);
-        requestAnimationFrame(frame);
-      };
-      requestAnimationFrame(frame);
+
+    function frame(now) {
+      raf = 0;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      last = now;
+      const active = item.dataset.pos === 'active' || !item.dataset.pos;
+      if (active && onScreen) {
+        const targetV = reduce ? 0 : SPEED * (hovered ? HOVER_BOOST : 1);
+        velocity += (targetV - velocity) * (1 - Math.exp(-dt / 0.4));
+        boost += ((hovered ? 1 : 0) - boost) * (1 - Math.exp(-dt / (hovered ? 0.18 : 0.5)));
+        const total = outline(Math.max(1, w - THICKNESS), Math.max(1, h - THICKNESS), radius - THICKNESS / 2).total;
+        phase = wrap(phase + velocity * dt, total);
+        draw();
+      } else {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      raf = requestAnimationFrame(frame);
     }
-    img.addEventListener('pointerenter', play);
+    const start = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+
+    new ResizeObserver(measure).observe(item);
+    new IntersectionObserver(es => { onScreen = es.some(e => e.isIntersecting); }).observe(item);
+    item.addEventListener('pointerenter', () => { hovered = true; });
+    item.addEventListener('pointerleave', () => { hovered = false; });
+    measure();
+    start();
   });
 })();
