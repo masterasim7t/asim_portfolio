@@ -72,6 +72,6 @@
       requestAnimationFrame(frame);
     }
 
-    img.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') play(); });
+    img.addEventListener('pointerenter', play);
   });
 })();
