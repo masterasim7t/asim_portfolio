@@ -38,5 +38,5 @@
 /* Light theme: solid red cursor (no inversion blend) */
 body:not(.dark) .target-cursor {
   mix-blend-mode: normal !important;
-  --target-cursor-color: #ff2d2d !important;
+  --target-cursor-color: #ff3b3b !important;
 }
