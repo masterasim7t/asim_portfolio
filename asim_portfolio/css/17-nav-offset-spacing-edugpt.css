@@ -1,0 +1,141 @@
+/* ===== Final layer (load LAST) =====
+   1) Nav clicks land exactly on the top edge of each section (no landing-page strip above it)
+   2) Tighter, even spacing between sections
+   3) EduGPT project card
+   ---------------------------------------------------------------- */
+
+:root { --sec-top: 80px; }              /* = fixed header height on laptop / desktop */
+@media (max-width: 1000px) { :root { --sec-top: 64px; } }   /* = compact phone / tablet header */
+
+/* 1) No scroll offset: the section's own top edge sits at the top of the screen.
+      The header height is added as padding INSIDE each section instead, so content never hides under it. */
+html { scroll-padding-top: 0; }
+#about, #skills, #experience, #projects, #certifications, #education, #contact { scroll-margin-top: 0; }
+#home.hero { margin-bottom: 0; }        /* removes the 2px sliver of hero that peeked above About */
+
+/* 2) Spacing: header-height on top, a small cushion at the bottom */
+.section,
+.contact-section { padding-top: var(--sec-top); padding-bottom: 8px; }
+.contact-section { padding-bottom: clamp(44px, 6vw, 72px); }
+
+/* Skills no longer forces a full-screen height with centred content (that created the big empty gap) */
+@media (min-width: 901px) {
+  #skills { min-height: 0; justify-content: flex-start; padding: var(--sec-top) 0 8px; }
+}
+/* Experience keeps its compact one-screen layout, just with the header offset built in */
+@media (min-width: 1001px) {
+  #experience.section { padding-top: calc(var(--sec-top) + 12px); padding-bottom: clamp(8px, 2vh, 24px); }
+}
+.section-heading { margin-bottom: 1.4rem; }
+.role-grid { margin-top: 2rem; }
+@media (max-width: 1000px) {
+  #projects.projects-section { padding-top: var(--sec-top); padding-bottom: 8px; min-height: 0; }
+}
+
+/* 3) EduGPT project card */
+.project-featured {
+  position: relative;
+  width: 100%;
+  margin-top: .4rem;
+  padding: clamp(22px, 3.2vw, 40px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 30px 70px -34px rgba(168, 85, 247, .45);
+}
+.project-featured__meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  margin: 0 0 .9rem;
+  font: 700 .72rem/1.3 var(--font-head);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent);
+}
+.project-featured__meta span + span::before { content: "·"; margin-right: 14px; color: var(--muted); }
+.project-featured h3 {
+  font-size: clamp(1.6rem, 4.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+.project-featured ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .7rem; max-width: 70%; }
+.project-featured__meta, .project-featured h3, .project-featured .project-tags { max-width: 70%; }
+.project-featured li { color: var(--muted); font-size: clamp(.95rem, 1.7vw, 1.05rem); line-height: 1.6; }
+.project-featured .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.3rem 0 0; }
+.project-featured .project-tags span {
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  font-size: .8rem; font-weight: 500; background: var(--bg); color: var(--ink);
+}
+/* EduGPT logo + "View Project" CTA (right 30% of the card, like the experience logos) */
+.project-featured__side { position: absolute; right: clamp(22px, 4vw, 56px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 2.4vw, 28px); }
+.project-featured__logo { display: block; width: clamp(110px, 13vw, 170px); height: clamp(110px, 13vw, 170px); object-fit: contain; border-radius: 22px; background: #000; }
+.project-featured__cta { display: inline-flex; align-items: center; justify-content: center; padding: 11px 24px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 600 .92rem/1 var(--font-head); white-space: nowrap; text-decoration: none; transition: border-color .25s, color .25s; }
+.project-featured__cta:hover, .project-featured__cta:focus-visible { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 560px) {
+  .project-featured ul, .project-featured__meta, .project-featured h3, .project-featured .project-tags { max-width: 100%; }
+  .project-featured { border-radius: 22px; }
+  .project-featured__side { position: static; transform: none; flex-direction: row; justify-content: flex-start; gap: 16px; margin-top: 1.3rem; }
+  .project-featured__logo { width: 84px; height: 84px; border-radius: 18px; }
+  .project-featured__meta span + span::before { display: none; }
+  .project-featured__meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+/* ===== Journey section: fits on one screen (laptop / desktop) + school names under roadmap years ===== */
+.rm-label{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.rm-label.edge-r{align-items:flex-end;text-align:right}
+.rm-name{font:500 .55rem/1.2 var(--font-head);letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+@media (min-width: 1001px) {
+  #education.section { padding-top: calc(var(--sec-top) + 4px); padding-bottom: 8px; }
+  #education .education-grid { align-items: center; }
+  #education .section-heading { margin-bottom: 0; }
+  #education .eyebrow { margin-bottom: clamp(4px, 1vh, 10px); }
+  #education h2 { font-size: clamp(1.7rem, 5vh, 2.6rem); }
+  #education h2 br { display: none; }
+  #education h2 em { margin-left: .25em; }
+  #education .edu-list { gap: clamp(8px, 1.8vh, 16px); margin-top: clamp(8px, 1.6vh, 16px); }
+  #education .edu-item h3 { font-size: clamp(1.15rem, 3vh, 1.55rem); margin: .2rem 0 .1rem; }
+  #education .edu-item h4 { font-size: clamp(.95rem, 2.4vh, 1.15rem); margin-bottom: .3rem; }
+  #education .edu-item p { font-size: clamp(.9rem, 2.1vh, 1.05rem); line-height: 1.5; margin-bottom: .3rem; }
+  #education .edu-date { font-size: .8rem; }
+  #education .hobby-note { margin-top: clamp(8px, 1.6vh, 16px); }
+}
+/* ===== Journey: pinned section, one scroll = one step (all screens) ===== */
+#education.section {
+  padding: 0;
+  height: calc(100vh + 520px);      /* 100vh + (2 steps x 200px) + 120px tail */
+  height: calc(100svh + 520px);
+}
+#education .education-grid {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  box-sizing: border-box;
+  padding-top: var(--sec-top);
+  align-items: center;
+  align-content: center;
+}
+#education .roadmap { position: static; }
+@media (max-width: 1000px) {
+  #education .education-grid { padding-top: calc(var(--sec-top) + 6px); padding-bottom: 10px; gap: 22px; align-content: center; }
+  #education .rm-stage { width: min(100%, 300px); margin: 0 auto; }
+  #education .section-heading { margin-bottom: 0; }
+  #education .eyebrow { margin-bottom: 2px; font-size: .68rem; }
+  #education h2 { font-size: 1.5rem; }
+  #education h2 br { display: none; }
+  #education h2 em { margin-left: .25em; }
+  #education .edu-list { margin-top: 8px; }
+  #education .edu-item h3 { font-size: 1.02rem; margin: .2rem 0 .1rem; }
+  #education .edu-item h4 { font-size: .85rem; margin-bottom: .2rem; }
+  #education .edu-item p { font-size: .8rem; line-height: 1.4; margin-bottom: .2rem; }
+  #education .hobby-note { margin-top: 10px; padding: 10px 12px; gap: 10px; }
+  #education .hobby-note span { font-size: 1.2rem; }
+  #education .hobby-note strong { font-size: .8rem; }
+}
+@media (max-width: 1000px) and (max-height: 700px) { #education .hobby-note { display: none; } }
+@media (min-width: 1001px) {
+  /* map ko chhota/proportional rakhta hai, lamba nahi lagega */
+  #education .rm-stage {
+    width: min(100%, calc(58vh * 1.765));
+    margin: 0 auto;
+  }
+}
