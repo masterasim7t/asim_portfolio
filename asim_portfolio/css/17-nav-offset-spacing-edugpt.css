@@ -52,13 +52,13 @@ html { scroll-padding-top: 0; }
 }
 .project-featured__meta span + span::before { content: "·"; margin-right: 14px; color: var(--muted); }
 .project-featured h3 {
-  font-size: clamp(1.4rem, 3.2vw, 2.3rem);
+  font-size: clamp(1.6rem, 4.2vw, 2.6rem);
   font-weight: 800;
   line-height: 1.15;
   margin: 0 0 1rem;
 }
 .project-featured ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .7rem; }
-.project-featured li { color: var(--muted); font-size: clamp(.95rem, 1.5vw, 1.1rem); line-height: 1.6; }
+.project-featured li { color: var(--muted); font-size: clamp(.95rem, 1.7vw, 1.05rem); line-height: 1.6; }
 .project-featured .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.3rem 0 0; }
 .project-featured .project-tags span {
   border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
