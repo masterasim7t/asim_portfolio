@@ -1,24 +1,40 @@
-// Pixel hover effect for the experience logos (vanilla port of React Bits PixelTransition).
-// Same image before and after: pixels pop in to cover the logo, then pop out.
+// Pixel hover effect on the experience logos only (same image before and after).
 (() => {
-  const GRID = 8;            // pixels across the logo
+  const GRID = 24;           // pixels across the logo (higher = smaller squares)
   const DURATION = 0.4;      // seconds to cover, and again to clear
-  const COLOR = '#a855f7';   // pixel color (your purple accent)
+  const COLOR = '#a855f7';   // pixel color
 
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll('.exp-logo').forEach(img => {
-    // wrap the logo so a canvas can sit on top of it
-    const wrap = document.createElement('span');
-    wrap.className = 'exp-logo-wrap';
-    const canvas = document.createElement('canvas');
-    canvas.className = 'exp-logo-pixels';
-    canvas.setAttribute('aria-hidden', 'true');
-    img.replaceWith(wrap);
-    wrap.append(img, canvas);
+    const item = img.closest('.exp-item');
+    if (!item) return;
 
+    // canvas that will sit exactly on top of the logo image
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    Object.assign(canvas.style, {
+      position: 'absolute', display: 'none', pointerEvents: 'none', zIndex: '5'
+    });
+    item.appendChild(canvas);
     const ctx = canvas.getContext('2d');
-    let raf = 0, running = false, noise = [];
+    let running = false, noise = [], rows = GRID;
+
+    function place() {
+      const i = img.getBoundingClientRect();
+      const c = item.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      Object.assign(canvas.style, {
+        left: (i.left - c.left - item.clientLeft) + 'px',
+        top: (i.top - c.top - item.clientTop) + 'px',
+        width: i.width + 'px',
+        height: i.height + 'px',
+        borderRadius: getComputedStyle(img).borderRadius,
+        display: 'block'
+      });
+      canvas.width = Math.max(1, Math.round(i.width * dpr));
+      canvas.height = Math.max(1, Math.round(i.height * dpr));
+    }
 
     function draw(p) {
       const w = canvas.width, h = canvas.height;
@@ -28,10 +44,9 @@
       const local = covering ? p * 2 : p * 2 - 1;
       const cell = w / GRID;
       ctx.fillStyle = COLOR;
-      for (let r = 0; r < GRID; r++) {
+      for (let r = 0; r < rows; r++) {
         for (let c = 0; c < GRID; c++) {
-          const on = (local >= noise[r * GRID + c]) === covering;
-          if (!on) continue;
+          if ((local >= noise[r * GRID + c]) !== covering) continue;
           const x = Math.round(c * cell), y = Math.round(r * cell);
           ctx.fillRect(x, y, Math.round((c + 1) * cell) - x, Math.round((r + 1) * cell) - y);
         }
@@ -41,22 +56,21 @@
     function play() {
       if (running || reduce) return;
       running = true;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(wrap.clientWidth * dpr));
-      canvas.height = Math.max(1, Math.round(wrap.clientHeight * dpr));
-      noise = Array.from({ length: GRID * GRID }, Math.random);
+      place();
+      rows = Math.ceil(canvas.height / (canvas.width / GRID));
+      noise = Array.from({ length: GRID * rows }, Math.random);
       let p = 0, last = 0;
       const frame = now => {
         const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
         last = now;
         p += dt / (2 * DURATION);
-        if (p >= 1) { draw(0); running = false; return; }
+        if (p >= 1) { draw(0); canvas.style.display = 'none'; running = false; return; }
         draw(p);
-        raf = requestAnimationFrame(frame);
+        requestAnimationFrame(frame);
       };
-      raf = requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
     }
 
-    wrap.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') play(); });
+    img.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') play(); });
   });
 })();
