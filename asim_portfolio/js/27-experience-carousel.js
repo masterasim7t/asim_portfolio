@@ -48,10 +48,17 @@
   const next = () => go(cur + 1, 1);
   const back = () => go(cur - 1, -1);
 
-  // single tap: right half of the card -> next, left half -> previous
+    // single tap: right half of the card -> next, left half -> previous
   items.forEach(it => it.addEventListener('click', e => {
     const r = it.getBoundingClientRect();
     if (e.clientX - r.left < r.width / 2) back(); else next();
+  }));
+
+  // cursor-follow gradient: pass mouse position to CSS
+  items.forEach(it => it.addEventListener('mousemove', e => {
+    const r = it.getBoundingClientRect();
+    it.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    it.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
   stage.addEventListener('keydown', e => {
