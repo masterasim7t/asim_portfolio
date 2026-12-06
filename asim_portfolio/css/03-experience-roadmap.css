@@ -93,8 +93,8 @@ body.dark .roadmap{--road:#1a1a1a}
   pointer-events:none;
   opacity:0;
   transition:opacity .35s ease;
-  background:radial-gradient(
-    500px circle at var(--mx,50%) var(--my,50%),
+   background:radial-gradient(
+    250px circle at var(--mx,50%) var(--my,50%),
     rgba(168,85,247,.22),
     rgba(168,85,247,.08) 40%,
     transparent 70%
