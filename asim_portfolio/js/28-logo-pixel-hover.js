@@ -2,7 +2,8 @@
 (() => {
   const GRID = 24;           // pixels across the logo (higher = smaller squares)
   const DURATION = 0.4;      // seconds to cover, and again to clear
-  const COLOR = '#a855f7';   // pixel color
+   // white pixels in dark theme, black pixels in light theme
+  const pixelColor = () => document.body.classList.contains('dark') ? '#ffffff' : '#000000';
 
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -43,7 +44,7 @@
       const covering = p < 0.5;
       const local = covering ? p * 2 : p * 2 - 1;
       const cell = w / GRID;
-      ctx.fillStyle = COLOR;
+      ctx.fillStyle = pixelColor();
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < GRID; c++) {
           if ((local >= noise[r * GRID + c]) !== covering) continue;
