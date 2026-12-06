@@ -208,7 +208,7 @@ void main(){
       transformOrigin: "50% 50%", background: "transparent", boxShadow: "none",
     });
     btn.style.setProperty("-webkit-tap-highlight-color", "transparent");
-    btn.addEventListener("click", () => { if (href) window.location.href = href; });
+    btn.addEventListener("click", () => { if (href) window.open(href, "_blank", "noopener"); });
     const st = document.createElement("style");
     st.textContent = ".venom-pill{outline:none}.venom-pill:focus-visible{outline:3px solid rgba(255,255,255,.35);outline-offset:5px}";
     stage.append(st, btn);
