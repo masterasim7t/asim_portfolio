@@ -31,8 +31,7 @@
   #experience .section-heading{margin-bottom:clamp(10px,2vh,20px)}
   #experience .eyebrow{margin-bottom:clamp(6px,1.2vh,12px)}
   #experience h2{font-size:clamp(1.7rem,5vh,2.7rem)}
-  #experience h2 br{display:none}
-  #experience h2 em{margin-left:.28em}
+   #experience h2 em{margin-left:0}
   #experience .section-lead{max-width:none;margin-top:clamp(6px,1.2vh,12px);font-size:clamp(.88rem,2vh,1.02rem)}
   .exp-stage{padding-bottom:20px;margin-bottom:-12px}
   .exp-item{min-height:clamp(260px,40vh,420px);padding:clamp(16px,3.2vh,34px) clamp(24px,3vw,44px)}
