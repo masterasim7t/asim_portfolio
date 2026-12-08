@@ -74,7 +74,7 @@
 /* Site wrapper */
 .work-carousel { height: clamp(440px, 62vh, 620px); color: var(--ink); width: 100vw; margin-left: calc(50% - 50vw); }
 @media (max-width: 700px) {
-  .work-carousel { height: 440px; }
+  .work-carousel { height: 330px; }
 }
 
 /* Role details inside the existing dialog */
