@@ -44,8 +44,8 @@
     return pt;
   }
 
-   document.querySelectorAll('.exp-logo, .project-featured__cta, .call-cta--cv').forEach(img => {
-    const item = img.closest('.exp-item, .project-featured, .site-header');
+     document.querySelectorAll('.exp-logo, .project-featured__cta').forEach(img => {
+    const item = img.closest('.exp-item, .project-featured');
     if (!item) return;
 
     const canvas = document.createElement('canvas');
