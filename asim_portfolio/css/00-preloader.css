@@ -44,3 +44,5 @@
 #preloader .pl-mute .i-off{display:none}
 #preloader .pl-mute.off .i-on{display:none}
 #preloader .pl-mute.off .i-off{display:block}
+#preloader .pl-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:68px;z-index:5;height:42px;padding:0 18px;border-radius:21px;display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff;font:600 12px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.2em;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+#preloader .pl-skip:hover{background:rgba(168,85,247,.25);border-color:#a855f7}
