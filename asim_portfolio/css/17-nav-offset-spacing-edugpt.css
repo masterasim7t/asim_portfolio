@@ -101,8 +101,8 @@ html { scroll-padding-top: 0; }
 /* ===== Journey: pinned section, one scroll = one step (all screens) ===== */
 #education.section {
   padding: 0;
-  height: calc(100vh + 520px);      /* 100vh + (2 steps x 200px) + 120px tail */
-  height: calc(100svh + 520px);
+    height: calc(100vh + 920px);      /* 100vh + (2 steps x 400px) + 120px tail */
+  height: calc(100svh + 920px);
 }
 #education .education-grid {
   position: sticky;
