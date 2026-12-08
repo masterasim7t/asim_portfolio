@@ -106,7 +106,7 @@
     shown = i;
     moveTo(i < 0 ? 0 : MILESTONES[i]);
   };
-    const STEP = 200;   // px of scroll per step (must match the 200px used in the CSS height)
+    const STEP = 400;   // px of scroll per step (must match the 400px used in the CSS height)
   const sectionEl = document.getElementById('education');
   const sync = () => {
     let reached = -1;
