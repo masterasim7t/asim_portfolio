@@ -145,7 +145,7 @@
 }
 /* Phones: no room for two buttons */
 @media (max-width: 639px) {
-  .call-cta--cv { display: none; }
+  .call-cta--cv { display: inline-flex; }
 }
 }
 /* Phones: no room for two buttons */
