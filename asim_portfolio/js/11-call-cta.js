@@ -17,8 +17,13 @@
         if (href.startsWith('#')) {
           const target = document.querySelector(href);
           if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-        } else if (href) {
-          window.location.href = href;
+                } else if (href) {
+          if (btn.target === '_blank') {
+            const w = window.open(href, '_blank', 'noopener');
+            if (!w) window.location.href = href;   // popup blocked: open in same tab
+          } else {
+            window.location.href = href;
+          }
         }
       }, reduced ? 0 : GO_MS);
 
