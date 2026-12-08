@@ -4,8 +4,15 @@
   const themeIcon = themeToggle.querySelector('.theme-icon');
   const savedTheme = localStorage.getItem('portfolio-theme');
   if (savedTheme !== 'light') body.classList.add('dark');
-  const updateThemeIcon = () => { themeIcon.textContent = body.classList.contains('dark') ? '☀' : '☾'; };
-  updateThemeIcon();
+  const updateThemeIcon = () => {
+  // Icon swap is handled in CSS (body.dark shows the sun SVG, otherwise the moon SVG)
+  themeToggleLabel();
+};
+const themeToggleLabel = () => {
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.setAttribute('aria-label', body.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode');
+};
+updateThemeIcon();
   themeToggle.addEventListener('click', () => {
     body.classList.toggle('dark');
     localStorage.setItem('portfolio-theme', body.classList.contains('dark') ? 'dark' : 'light');
