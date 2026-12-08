@@ -120,3 +120,6 @@
   .contact-section .contact-details{align-self:auto;margin-top:0}
 }
 .sig-canvas{display:block;margin-top:160px;cursor:pointer}
+@media (max-width: 900px){
+  .sig-canvas{margin-top:24px}
+}
