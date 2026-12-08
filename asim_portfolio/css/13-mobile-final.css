@@ -1,0 +1,88 @@
+/* ===== Final layer: phone/tablet header + smoothness. Keep loaded LAST. ===== */
+
+/* Sticky solid bar once the hero is scrolled past (phones/tablets only) */
+.site-header { transition: background-color .25s ease, box-shadow .25s ease; }
+
+/* Isolate the animated page-background canvas on its own compositor layer */
+.dot-grid-background { contain: strict; will-change: transform; transform: translateZ(0); }
+
+@media (max-width: 1000px) {
+  :root { --header-h: 100px; }
+  html { scroll-padding-top: calc(var(--header-h) + 6px); }
+
+  /* Row 1: SA. logo  ......  theme + Let's talk      Row 2: horizontal nav (same animation as laptop) */
+  .site-header {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "brand actions" "nav nav";
+    align-items: center;
+    row-gap: 4px;
+    padding: 8px var(--edge) 6px;
+    min-height: 0;
+  }
+  .site-header > .brand { grid-area: brand; justify-self: start; font-size: 1.35rem; }
+  .site-header .header-actions { grid-area: actions; justify-self: end; gap: 8px; }
+  .site-header > nav.desktop-nav {
+    grid-area: nav;
+    display: none !important;
+    justify-self: center;
+    max-width: 100%;
+    width: max-content;
+    /* compact sizing so all 6 links fit on a phone without scrolling */
+    --gn-pad: 4px; --gn-gap: 1px;
+    --gn-font: clamp(11px, 3.05vw, 14px);
+    --gn-x: clamp(6px, 1.9vw, 14px);
+    --gn-y: 7px;
+  }
+  .site-header.menu-open > nav.desktop-nav { display: inline-flex !important; }
+  .menu-toggle { display: block; }
+  .theme-toggle { width: 38px; height: 38px; }
+  .call-cta--small { --cta-w: 140px; --cta-h: 38px; --cta-handle: 46px; font-size: .82rem; }
+
+  .site-header.is-solid { background: rgba(255,255,255,.96); box-shadow: 0 1px 0 var(--line); }
+  body.dark .site-header.is-solid { background: rgba(0,0,0,.94); }
+
+  /* Hero must clear the two-row header */
+  #home.hero { padding-top: calc(var(--header-h) + 6px); }
+
+  /* No expensive blur-behind on phones: it re-blurs every scroll frame */
+  .gooey-nav,
+  .gooey-nav .gooey-nav__item:not([data-active]) .gooey-nav__link:hover {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .gooey-nav { --gn-glass: rgba(255,255,255,.08); }
+  body:not(.dark):not(.on-hero) .gooey-nav { --gn-glass: rgba(24,24,27,.06); }
+}
+
+@media (max-width: 900px) {
+  #home .halftone-reveal-frame { width: min(520px, 100%, max(220px, calc(100svh - 360px))); }
+}
+
+@media (max-width: 390px) {
+  .call-cta--small { --cta-w: 128px; --cta-handle: 42px; font-size: .78rem; }
+  .site-header > nav.desktop-nav { --gn-x: 5px; --gn-font: 10.6px; }
+}
+
+/* Touch devices: cheaper, compositor-only effects */
+@media (hover: none), (pointer: coarse) {
+  .reveal { transform: translate3d(0, 16px, 0); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.visible { transform: none; }
+  .case-dialog::backdrop { backdrop-filter: none; }
+  .skill-group:hover, .role-card:hover { transform: none; box-shadow: none; }
+  html { -webkit-tap-highlight-color: transparent; }
+}
+/* Phones: fit "View my CV" + "Contact Now" + theme + menu in one row */
+@media (max-width: 639px) {
+  .site-header .header-actions { gap: 6px; }
+  .theme-toggle { width: 34px; height: 34px; }
+  .menu-toggle { width: 38px; height: 34px; }
+  .site-header .call-cta.call-cta--cv { --cta-w: 72px; --cta-h: 34px; width: 72px !important; font-size: .7rem; }
+  .site-header .call-cta--small:not(.call-cta--cv) { --cta-w: 118px; --cta-h: 34px; --cta-handle: 34px; font-size: .7rem; }
+  .site-header .call-cta--small:not(.call-cta--cv) .call-cta__label { right: 8px; white-space: nowrap; }
+}
+@media (max-width: 340px) {
+  .site-header .call-cta.call-cta--cv { --cta-w: 64px; width: 64px !important; font-size: .64rem; }
+  .site-header .call-cta--small:not(.call-cta--cv) { --cta-w: 108px; font-size: .64rem; }
+  .site-header .header-actions { gap: 4px; }
+}
