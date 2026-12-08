@@ -31,10 +31,3 @@
     });
   });
 })();
-/* Two header CTAs: tighten on small laptops, hide the CV one on phones (no room) */
-@media (min-width: 1001px) and (max-width: 1180px) {
-  .site-header .call-cta--small { --cta-w: 170px; --cta-handle: 56px; font-size: .85rem; }
-}
-@media (max-width: 639px) {
-  .call-cta--cv { display: none; }
-}
