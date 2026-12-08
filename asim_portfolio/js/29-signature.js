@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const TEXT = 'Syed Asim';
-  const FONT = '"Mr Dafoe"';        // must match the Google Font loaded in index.html
+  const FONT = '"Herr Von Muellerhoff"';        // must match the Google Font loaded in index.html
   const WRITE_TIME = 2600;          // ms to write the whole name
   const START_DELAY = 300;          // ms after it scrolls into view
   const SLANT = 0.28;               // lean of the pen edge, matches the letters
