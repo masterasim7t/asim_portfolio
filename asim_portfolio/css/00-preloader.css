@@ -34,7 +34,7 @@
 #preloader .n{text-align:center}
 #preloader .n div{display:flex;justify-content:center;font-size:clamp(34px,9vw,110px);font-weight:700;letter-spacing:-.04em;color:#a855f7}
 #preloader .n span{display:inline-block;text-align:center;font-variant-numeric:tabular-nums}
-#preloader .n span.dc{color:#a855f7}
+#preloader .n span.dc{color:#fff}
 #preloader .n small{display:block;margin-top:14px;font-size:clamp(9px,1.3vw,13px);letter-spacing:.3em;color:#FFC0CB;opacity:0;animation:plfd .8s .9s forwards}
 @keyframes plfd{to{opacity:.8}}
 
