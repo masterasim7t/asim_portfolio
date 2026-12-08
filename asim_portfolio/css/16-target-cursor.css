@@ -1,33 +1,47 @@
 /* Target cursor (vanilla port of React Bits TargetCursor) */
+
+/* Default (light mode): black */
 .target-cursor {
   position: fixed;
   inset: 0;
   z-index: 2147483647;
   pointer-events: none;
+  mix-blend-mode: normal;
+  --target-cursor-color: #000000;
 }
+
+/* Dark mode: white */
+body.dark .target-cursor {
+  --target-cursor-color: #ffffff;
+}
+
 .target-cursor__corner {
   position: absolute;
   top: 0;
   left: 0;
   box-sizing: border-box;
   border-style: solid;
-  border-color: var(--target-cursor-color, #ffffff);
+  border-color: var(--target-cursor-color);
   transform-origin: 0 0;
   will-change: transform;
+  transition: border-color .2s ease;
 }
+
 .target-cursor__dot {
   position: absolute;
   top: 0;
   left: 0;
   border-radius: 50%;
-  background: var(--target-cursor-color, #ffffff);
+  background: var(--target-cursor-color);
   will-change: transform;
+  transition: background-color .2s ease;
 }
+
 .target-cursor__label {
   position: absolute;
   top: 0;
   left: 0;
-  color: var(--target-cursor-color, #ffffff);
+  color: var(--target-cursor-color);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
@@ -35,8 +49,14 @@
   opacity: 0;
   will-change: transform, opacity;
 }
-/* Light theme: solid red cursor (no inversion blend) */
-body:not(.dark) .target-cursor {
-  mix-blend-mode: normal !important;
-  --target-cursor-color: #ff3b3b !important;
+
+/* Focused / expanded: red in BOTH light and dark mode */
+.target-cursor.is-targeting,
+body:has(a:hover, button:hover, [role="button"]:hover, .cursor-target:hover,
+         .skill-flip:hover, .exp-item:hover, .project-card:hover,
+         .role-card:hover, .theme-toggle:hover, .menu-toggle:hover) .target-cursor,
+body.dark:has(a:hover, button:hover, [role="button"]:hover, .cursor-target:hover,
+         .skill-flip:hover, .exp-item:hover, .project-card:hover,
+         .role-card:hover, .theme-toggle:hover, .menu-toggle:hover) .target-cursor {
+  --target-cursor-color: #ff3b3b;
 }
