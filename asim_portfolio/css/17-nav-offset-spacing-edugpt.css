@@ -16,7 +16,7 @@ html { scroll-padding-top: 0; }
 /* 2) Spacing: header-height on top, a small cushion at the bottom */
 .section,
 .contact-section { padding-top: var(--sec-top); padding-bottom: 8px; }
-.contact-section { padding-bottom: clamp(44px, 6vw, 72px); }
+.contact-section { padding-bottom: clamp(12px, 1.5vw, 20px); }
 
 /* Skills no longer forces a full-screen height with centred content (that created the big empty gap) */
 @media (min-width: 901px) {
