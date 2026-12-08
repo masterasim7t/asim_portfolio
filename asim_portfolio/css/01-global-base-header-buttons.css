@@ -69,3 +69,20 @@ html {
 #contact {
   scroll-margin-top: 90px; /* keeps the section from hiding under the sticky header */
 }
+.theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.theme-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Light mode shows the moon (tap to go dark) */
+.theme-icon .icon-sun { display: none; }
+
+/* Dark mode shows the sun (tap to go light) */
+body.dark .theme-icon .icon-moon { display: none; }
+body.dark .theme-icon .icon-sun { display: block; }
