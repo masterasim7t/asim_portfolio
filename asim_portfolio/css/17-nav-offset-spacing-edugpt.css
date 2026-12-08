@@ -78,7 +78,6 @@ html { scroll-padding-top: 0; }
   .project-featured__meta span + span::before { display: none; }
   .project-featured__meta { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
-
 /* ===== Journey section: fits on one screen (laptop / desktop) + school names under roadmap years ===== */
 .rm-label{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 .rm-label.edge-r{align-items:flex-end;text-align:right}
@@ -88,20 +87,19 @@ html { scroll-padding-top: 0; }
   #education .education-grid { align-items: center; }
   #education .section-heading { margin-bottom: 0; }
   #education .eyebrow { margin-bottom: clamp(4px, 1vh, 10px); }
-  #education h2 { font-size: clamp(1.7rem, 5vh, 2.6rem); }
   #education h2 br { display: none; }
   #education h2 em { margin-left: .25em; }
   #education .edu-list { gap: clamp(8px, 1.8vh, 16px); margin-top: clamp(8px, 1.6vh, 16px); }
-  #education .edu-item h3 { font-size: clamp(1.15rem, 3vh, 1.55rem); margin: .2rem 0 .1rem; }
-  #education .edu-item h4 { font-size: clamp(.95rem, 2.4vh, 1.15rem); margin-bottom: .3rem; }
-  #education .edu-item p { font-size: clamp(.9rem, 2.1vh, 1.05rem); line-height: 1.5; margin-bottom: .3rem; }
+  #education .edu-item h3 { margin: .2rem 0 .1rem; }
+  #education .edu-item h4 { margin-bottom: .3rem; }
+  #education .edu-item p { line-height: 1.5; margin-bottom: .3rem; }
   #education .edu-date { font-size: .8rem; }
   #education .hobby-note { margin-top: clamp(8px, 1.6vh, 16px); }
 }
 /* ===== Journey: pinned section, one scroll = one step (all screens) ===== */
 #education.section {
   padding: 0;
-    height: calc(100vh + 920px);      /* 100vh + (2 steps x 400px) + 120px tail */
+  height: calc(100vh + 920px);      /* 100vh + (2 steps x 400px) + 120px tail */
   height: calc(100svh + 920px);
 }
 #education .education-grid {
@@ -119,14 +117,13 @@ html { scroll-padding-top: 0; }
   #education .education-grid { padding-top: calc(var(--sec-top) + 6px); padding-bottom: 10px; gap: 22px; align-content: center; }
   #education .rm-stage { width: min(100%, 300px); margin: 0 auto; }
   #education .section-heading { margin-bottom: 0; }
-  #education .eyebrow { margin-bottom: 2px; font-size: .68rem; }
-  #education h2 { font-size: 1.5rem; }
+  #education .eyebrow { margin-bottom: 2px; }
   #education h2 br { display: none; }
   #education h2 em { margin-left: .25em; }
   #education .edu-list { margin-top: 8px; }
-  #education .edu-item h3 { font-size: 1.02rem; margin: .2rem 0 .1rem; }
-  #education .edu-item h4 { font-size: .85rem; margin-bottom: .2rem; }
-  #education .edu-item p { font-size: .8rem; line-height: 1.4; margin-bottom: .2rem; }
+  #education .edu-item h3 { margin: .2rem 0 .1rem; }
+  #education .edu-item h4 { margin-bottom: .2rem; }
+  #education .edu-item p { line-height: 1.4; margin-bottom: .2rem; }
   #education .hobby-note { margin-top: 10px; padding: 10px 12px; gap: 10px; }
   #education .hobby-note span { font-size: 1.2rem; }
   #education .hobby-note strong { font-size: .8rem; }
