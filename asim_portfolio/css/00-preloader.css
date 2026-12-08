@@ -23,7 +23,7 @@
 @keyframes plfl{to{fill:#fff}}
 #preloader .r{text-align:center}
 #preloader .r small{display:block;margin-bottom:12px;font-size:clamp(10px,1.4vw,14px);opacity:.6;letter-spacing:.2em}
-#preloader .r div{font-size:clamp(26px,6vw,72px);font-weight:700;letter-spacing:-.04em;padding:0 10px}
+#preloader .r div{font-size:clamp(26px,6vw,72px);font-weight:700;letter-spacing:-.04em;padding:0 10px;color:#a855f7}
 #preloader .n{text-align:center}
 #preloader .n div{display:flex;justify-content:center;font-size:clamp(34px,9vw,110px);font-weight:700;letter-spacing:-.04em}
 #preloader .n span{display:inline-block;text-align:center;font-variant-numeric:tabular-nums}
