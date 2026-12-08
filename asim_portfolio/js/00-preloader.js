@@ -179,7 +179,8 @@
 
   function reveal(){
     cancels.forEach(function(c){c()});cancels=[];
-    gl.style.transform='scaleX(1)';pct.textContent='100%';fadeOutAudio();
+       gl.style.transform='scaleX(1)';pct.textContent='100%';fadeOutAudio();
+    if(skipBtn)skipBtn.style.display='none';
     if(lite){
       pre.classList.add('lite');void pre.offsetWidth;pre.classList.add('out');
       unlock();wait(650,finish);return;
