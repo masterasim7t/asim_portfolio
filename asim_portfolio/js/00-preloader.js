@@ -65,6 +65,15 @@
     });
     paintBtn();
   }
+    var skipBtn=document.getElementById('plSkip'),skipped=false;
+  if(skipBtn){
+    skipBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(skipped||finished)return;
+      skipped=true;skipBtn.style.display='none';
+      reveal();
+    });
+  }
   function fadeOutAudio(){if(ac&&master)master.gain.setTargetAtTime(0,ac.currentTime,0.18)}
   // Crisp mechanical key: tiny filtered-noise "tick" on press + softer one on release. No low-frequency body.
   function tick(t,vol,freq,q,dur){
