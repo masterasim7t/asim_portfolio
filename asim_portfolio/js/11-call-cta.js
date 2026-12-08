@@ -4,7 +4,7 @@
   const RESET_MS = 3000;  // go back to the resting state after this long (set 0 to stay green)
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('.call-cta').forEach(btn => {
+  document.querySelectorAll('.call-cta:not(.call-cta--cv)').forEach(btn => {
     let busy = false;
     btn.addEventListener('click', event => {
       event.preventDefault();
