@@ -125,13 +125,28 @@
     font-size: 0.8rem;
   }
 }
-/* "View my CV": same dark pill, no green handle, shorter */
-.site-header .call-cta--cv { --cta-w: 120px; }
-.call-cta--cv .call-cta__label { left: 0; right: 0; }
+/* "View my CV": same dark pill, no green handle, shorter, text centred */
+.site-header .call-cta.call-cta--cv {
+  --cta-w: 110px;
+  width: 110px !important;
+}
+.site-header .call-cta.call-cta--cv .call-cta__label {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100%;
+  padding: 0 !important;
+  text-align: center;
+}
 
 /* Small laptops: tighten Contact Now only */
 @media (min-width: 1001px) and (max-width: 1180px) {
   .site-header .call-cta--small:not(.call-cta--cv) { --cta-w: 170px; --cta-handle: 56px; font-size: .85rem; }
+}
+/* Phones: no room for two buttons */
+@media (max-width: 639px) {
+  .call-cta--cv { display: none; }
+}
 }
 /* Phones: no room for two buttons */
 @media (max-width: 639px) {
