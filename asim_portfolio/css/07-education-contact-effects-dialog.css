@@ -48,7 +48,8 @@
 .contact-block small{display:block;font:700 .68rem/1 var(--font-head);letter-spacing:.16em;color:var(--ink);margin-bottom:6px}
 .contact-block a{font-size:1.15rem;font-weight:600}
 .contact-block a:hover{color:var(--ink)}
-.contact-block a.wa-icon{display:inline-flex;color:#25D366;transition:transform .25s}
+.contact-block a.wa-icon{display:inline-flex;align-items:center;gap:12px;color:#25D366;transition:transform .25s}
+.contact-block a.wa-icon .wa-text{font:600 1.1rem/1 var(--font-head);color:var(--ink);white-space:nowrap}
 .contact-block a.wa-icon:hover{color:#25D366;transform:scale(1.12)}
 .footer{background:var(--bg);color:var(--muted);padding:30px 0;font-size:.9rem}
 .footer p{margin:0}
